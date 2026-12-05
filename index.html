@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BSL Anatomy &amp; Physiology Exam — Endocrine System (20 Higher-Order Bloom Questions)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #273549;
+    --border: #334155;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --purple-bg: rgba(139, 92, 246, 0.2);
+    --purple-border: #8b5cf6;
+    --purple-text: #d8b4fe;
+    --success-bg: rgba(16, 185, 129, 0.16);
+    --success-border: #10b981;
+    --success-text: #6ee7b7;
+    --danger-bg: rgba(239, 68, 68, 0.16);
+    --danger-border: #ef4444;
+    --danger-text: #fca5a5;
+    --warn-bg: rgba(245, 158, 11, 0.16);
+    --warn-border: #f59e0b;
+    --warn-text: #fcd34d;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Kantumruy Pro', 'Noto Sans Khmer', 'Khmer OS Battambang', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #172038 100%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 18px 14px 48px;
+    line-height: 1.65;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .title-block h1 {
+    font-size: 1.32rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .title-block p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .meta-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .pill {
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: #cbd5e1;
+  }
+
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .progress-wrap {
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .progress-track {
+    height: 8px;
+    background: #0f172a;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #6366f1, #a855f7);
+    transition: width 0.35s ease;
+  }
+
+  .timer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 7px 14px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: #e2e8f0;
+    min-width: 108px;
+    justify-content: center;
+  }
+
+  .timer-badge.urgent {
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+    color: var(--danger-text);
+    animation: pulse 0.9s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.32);
+  }
+
+  .question-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .bloom-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    background: var(--purple-bg);
+    border: 1px solid var(--purple-border);
+    color: var(--purple-text);
+  }
+
+  .topic-tag {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background: rgba(148, 163, 184, 0.12);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  .diagram-box {
+    margin: 12px 0 18px;
+    text-align: center;
+    display: none;
+  }
+
+  .diagram-box.visible {
+    display: block;
+  }
+
+  .question-title {
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+
+  .hint-section {
+    margin-bottom: 18px;
+  }
+
+  .hint-btn {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    color: var(--warn-text);
+    padding: 7px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    transition: opacity 0.2s;
+  }
+
+  .hint-btn:hover { opacity: 0.9; }
+
+  .hint-content {
+    display: none;
+    margin-top: 10px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    background: rgba(245, 158, 11, 0.1);
+    border-left: 4px solid var(--warn-border);
+    color: #fde68a;
+    font-size: 0.92rem;
+  }
+
+  .hint-content.show { display: block; }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 11px;
+    margin-bottom: 18px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.96rem;
+    line-height: 1.55;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, transform 0.12s;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #2f3e57;
+    transform: translateY(-1px);
+  }
+
+  .option-btn:disabled { cursor: default; }
+
+  .opt-letter {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(99, 102, 241, 0.22);
+    color: #c7d2fe;
+    font-weight: 700;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+
+  .option-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    color: #ecfdf5;
+  }
+
+  .option-btn.correct .opt-letter {
+    background: var(--success-border);
+    color: #052e16;
+  }
+
+  .option-btn.wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+    color: #fef2f2;
+  }
+
+  .option-btn.wrong .opt-letter {
+    background: var(--danger-border);
+    color: #fff;
+  }
+
+  .feedback-box {
+    display: none;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    margin-bottom: 18px;
+  }
+
+  .feedback-box.show { display: block; }
+
+  .feedback-box h4 {
+    font-size: 0.95rem;
+    color: #a5b4fc;
+    margin-bottom: 6px;
+  }
+
+  .feedback-box .status-line {
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-size: 0.94rem;
+  }
+
+  .controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .action-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+  }
+
+  .action-btn:hover:not(:disabled) { background: var(--primary-hover); }
+  .action-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .secondary-btn {
+    background: var(--surface-2);
+    color: #e2e8f0;
+    border: 1px solid var(--border);
+    padding: 9px 16px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .secondary-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  .summary-screen { display: none; }
+  .summary-screen.show { display: block; }
+
+  .score-hero {
+    text-align: center;
+    padding: 20px 10px 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+
+  .score-big {
+    font-size: 2.6rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #818cf8, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .bloom-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 18px 0 22px;
+  }
+
+  .stat-tile {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+
+  .stat-tile .label {
+    font-size: 0.8rem;
+    color: var(--purple-text);
+    font-weight: 700;
+  }
+
+  .stat-tile .val {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-top: 4px;
+  }
+
+  .review-filters {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .review-item {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .review-item.is-correct { border-left: 4px solid var(--success-border); }
+  .review-item.is-wrong { border-left: 4px solid var(--danger-border); }
+
+  .review-q {
+    font-weight: 600;
+    margin: 8px 0 10px;
+    color: #fff;
+  }
+
+  .review-ans {
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+  }
+
+  .review-rat {
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+
+  @media (max-width: 600px) {
+    .card { padding: 18px 15px; }
+    .header { padding: 16px; }
+    .question-title { font-size: 1rem; }
+    .option-btn { font-size: 0.91rem; padding: 12px 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="header-top">
+      <div class="title-block">
+        <h1>🧬 ប្រព័ន្ធអង់ដូគ្រីន (Endocrine System)</h1>
+        <p>UHS Medical Laboratory Anatomy &amp; Physiology — ផ្អែកលើស្លាយ Dr. Prom Phanit (Khmer-Soviet Friendship Hospital)</p>
+      </div>
+      <div class="timer-badge" id="timerBadge">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span id="timerText">60s</span>
+      </div>
+    </div>
+    <div class="meta-pills">
+      <span class="pill">🎯 20 Higher-Order Bloom Questions</span>
+      <span class="pill">⚖️ Equal-Length Options</span>
+      <span class="pill">🔀 Fisher-Yates Shuffle</span>
+      <span class="pill">🖼️ 20 Inline SVG Diagrams (100%)</span>
+    </div>
+    <div class="status-bar">
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span id="questionCounter">សំណួរទី 1 / 20</span>
+          <span id="liveScoreHeader">ពិន្ទុ: 0 / 0</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="quizCard">
+    <div class="question-meta">
+      <span class="bloom-badge" id="bloomBadge"></span>
+      <span class="topic-tag" id="topicTag"></span>
+    </div>
+    <div id="diagramContainer" class="diagram-box"></div>
+    <div class="question-title" id="questionTitle"></div>
+    <div class="hint-section">
+      <button class="hint-btn" id="hintToggleBtn" onclick="toggleHint()">💡 បង្ហាញតម្រុយគ្លីនិក (Show Hint)</button>
+      <div class="hint-content" id="hintContent"></div>
+    </div>
+    <div class="options-grid" id="optionsGrid"></div>
+    <div class="feedback-box" id="feedbackBox">
+      <div class="status-line" id="feedbackStatus"></div>
+      <h4>🔬 ការពន្យល់លម្អិតគ្លីនិក &amp; សរីរវិទ្យា (Clinical &amp; Physiology Rationale):</h4>
+      <div id="feedbackText"></div>
+    </div>
+    <div class="controls">
+      <span style="font-size:0.9rem; color:var(--text-muted);" id="liveScore">ពិន្ទុ: 0 / 0</span>
+      <button class="action-btn" id="nextBtn" onclick="nextQuestion()" disabled>សំណួរបន្ទាប់ →</button>
+    </div>
+  </div>
+
+  <div class="card summary-screen" id="summaryScreen">
+    <div class="score-hero">
+      <h2 style="margin-bottom:8px;">📋 លទ្ធផលវិញ្ញាសា Endocrine System</h2>
+      <div class="score-big" id="finalScoreBig">0 / 20 (0%)</div>
+      <p id="finalRemark" style="color:var(--text-muted); margin-top:6px;"></p>
+      <div class="bloom-stats" id="bloomStats"></div>
+      <button class="action-btn" onclick="startQuiz()">🔄 ធ្វើតេស្តម្តងទៀត (Shuffle Questions &amp; Options)</button>
+    </div>
+    <div class="review-filters">
+      <h3>ផ្ទាំងពិនិត្យចម្លើយលម្អិត (Answer Review)</h3>
+      <div style="display:flex; gap:8px;">
+        <button class="secondary-btn active" id="filterAllBtn" onclick="renderReview('all')">ទាំងអស់ (20)</button>
+        <button class="secondary-btn" id="filterMissedBtn" onclick="renderReview('missed')">តែសំណួរខុស</button>
+      </div>
+    </div>
+    <div id="reviewList"></div>
+  </div>
+</div>
+
+<script>
+const SVG_BANK = {"svg_endo_vs_nerv": "<svg viewBox=\"0 0 560 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">Endocrine (Amplitude) vs Nervous (Frequency) Signaling</text>\n  <!-- Left: Endocrine -->\n  <rect x=\"20\" y=\"34\" width=\"252\" height=\"156\" rx=\"10\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/>\n  <text x=\"146\" y=\"54\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#5b21b6\">Endocrine: Amplitude-Modulated</text>\n  <line x1=\"40\" y1=\"128\" x2=\"254\" y2=\"128\" stroke=\"#64748b\" stroke-width=\"1.4\"/>\n  <!-- 3 waves of increasing amplitude -->\n  <path d=\"M52,128 Q68,105 84,128\" fill=\"none\" stroke=\"#8b5cf6\" stroke-width=\"3\"/>\n  <path d=\"M110,128 Q130,86 150,128\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"3\"/>\n  <path d=\"M178,128 Q204,60 230,128\" fill=\"none\" stroke=\"#5b21b6\" stroke-width=\"3.5\"/>\n  <text x=\"68\" y=\"142\" text-anchor=\"middle\" font-size=\"9\" fill=\"#4c1d95\">Weak</text>\n  <text x=\"130\" y=\"142\" text-anchor=\"middle\" font-size=\"9\" fill=\"#4c1d95\">Strong</text>\n  <text x=\"204\" y=\"142\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#4c1d95\">Stronger</text>\n  <text x=\"146\" y=\"162\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"600\" fill=\"#5b21b6\">Blood transport • Widespread</text>\n  <text x=\"146\" y=\"177\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">Slower (sec–hrs) • Longer (sec–days)</text>\n  <!-- Right: Nervous -->\n  <rect x=\"288\" y=\"34\" width=\"252\" height=\"156\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n  <text x=\"414\" y=\"54\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1d4ed8\">Nervous: Frequency-Modulated</text>\n  <line x1=\"308\" y1=\"128\" x2=\"522\" y2=\"128\" stroke=\"#64748b\" stroke-width=\"1.4\"/>\n  <!-- Same height spikes, increasing frequency -->\n  <g stroke=\"#2563eb\" stroke-width=\"2\">\n    <line x1=\"322\" y1=\"128\" x2=\"322\" y2=\"76\"/><line x1=\"340\" y1=\"128\" x2=\"340\" y2=\"76\"/><line x1=\"358\" y1=\"128\" x2=\"358\" y2=\"76\"/>\n    <line x1=\"392\" y1=\"128\" x2=\"392\" y2=\"76\"/><line x1=\"402\" y1=\"128\" x2=\"402\" y2=\"76\"/><line x1=\"412\" y1=\"128\" x2=\"412\" y2=\"76\"/><line x1=\"422\" y1=\"128\" x2=\"422\" y2=\"76\"/><line x1=\"432\" y1=\"128\" x2=\"432\" y2=\"76\"/>\n    <line x1=\"464\" y1=\"128\" x2=\"464\" y2=\"76\"/><line x1=\"470\" y1=\"128\" x2=\"470\" y2=\"76\"/><line x1=\"476\" y1=\"128\" x2=\"476\" y2=\"76\"/><line x1=\"482\" y1=\"128\" x2=\"482\" y2=\"76\"/><line x1=\"488\" y1=\"128\" x2=\"488\" y2=\"76\"/><line x1=\"494\" y1=\"128\" x2=\"494\" y2=\"76\"/><line x1=\"500\" y1=\"128\" x2=\"500\" y2=\"76\"/><line x1=\"506\" y1=\"128\" x2=\"506\" y2=\"76\"/>\n  </g>\n  <text x=\"340\" y=\"142\" text-anchor=\"middle\" font-size=\"9\" fill=\"#1e3a8a\">Weak</text>\n  <text x=\"412\" y=\"142\" text-anchor=\"middle\" font-size=\"9\" fill=\"#1e3a8a\">Strong</text>\n  <text x=\"485\" y=\"142\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#1e3a8a\">Stronger</text>\n  <text x=\"414\" y=\"162\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"600\" fill=\"#1d4ed8\">Axons &amp; Synapses • Specific target</text>\n  <text x=\"414\" y=\"177\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">Faster (msec) • Shorter duration</text>\n</svg>", "svg_transport": "<svg viewBox=\"0 0 560 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">Blood Transport: Water-Soluble vs Lipid-Soluble + Carrier Proteins</text>\n  <!-- Water-soluble -->\n  <rect x=\"24\" y=\"34\" width=\"248\" height=\"150\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#0284c7\" stroke-width=\"1.5\"/>\n  <text x=\"148\" y=\"54\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0369a1\">Water-Soluble (Free in Plasma)</text>\n  <circle cx=\"88\" cy=\"96\" r=\"14\" fill=\"#38bdf8\" stroke=\"#0369a1\" stroke-width=\"1.5\"/>\n  <circle cx=\"148\" cy=\"92\" r=\"14\" fill=\"#38bdf8\" stroke=\"#0369a1\" stroke-width=\"1.5\"/>\n  <circle cx=\"208\" cy=\"98\" r=\"14\" fill=\"#38bdf8\" stroke=\"#0369a1\" stroke-width=\"1.5\"/>\n  <text x=\"148\" y=\"130\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#0c4a6e\">Proteins, Peptides, Epinephrine</text>\n  <text x=\"148\" y=\"148\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">• Remains in blood: Seconds to Minutes</text>\n  <text x=\"148\" y=\"166\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">• Cleared fast by target / kidney / liver</text>\n  <!-- Lipid-soluble -->\n  <rect x=\"288\" y=\"34\" width=\"248\" height=\"150\" rx=\"10\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.5\"/>\n  <text x=\"412\" y=\"54\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#b45309\">Lipid-Soluble (Bound Reservoir)</text>\n  <!-- Carrier proteins holding hormone -->\n  <rect x=\"330\" y=\"80\" width=\"44\" height=\"30\" rx=\"8\" fill=\"#f59e0b\" stroke=\"#92400e\" stroke-width=\"1.5\"/>\n  <circle cx=\"352\" cy=\"80\" r=\"9\" fill=\"#7c3aed\"/>\n  <rect x=\"404\" y=\"80\" width=\"44\" height=\"30\" rx=\"8\" fill=\"#f59e0b\" stroke=\"#92400e\" stroke-width=\"1.5\"/>\n  <circle cx=\"426\" cy=\"80\" r=\"9\" fill=\"#7c3aed\"/>\n  <circle cx=\"486\" cy=\"95\" r=\"9\" fill=\"#7c3aed\"/>\n  <text x=\"390\" y=\"124\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#92400e\">TBG (70-75%) / Albumin (20-30%)</text>\n  <text x=\"412\" y=\"144\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#78350f\">Steroids &amp; Thyroid (T3/T4)</text>\n  <text x=\"412\" y=\"164\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">• Prolonged, constant blood reservoir</text>\n</svg>", "svg_receptors_reg": "<svg viewBox=\"0 0 560 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">Receptor Regulation (Up/Down) &amp; Drug Interactions</text>\n  <!-- Left: Down-regulation -->\n  <rect x=\"20\" y=\"34\" width=\"252\" height=\"156\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.4\"/>\n  <text x=\"146\" y=\"54\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#b91c1c\">Down-Regulation (High Hormone)</text>\n  <circle cx=\"80\" cy=\"112\" r=\"32\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"2\"/>\n  <g fill=\"#7c3aed\"><rect x=\"74\" y=\"72\" width=\"12\" height=\"10\"/><rect x=\"74\" y=\"142\" width=\"12\" height=\"10\"/><rect x=\"40\" y=\"106\" width=\"10\" height=\"12\"/><rect x=\"110\" y=\"106\" width=\"10\" height=\"12\"/></g>\n  <text x=\"146\" y=\"116\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">→</text>\n  <circle cx=\"212\" cy=\"112\" r=\"32\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"2\"/>\n  <rect x=\"206\" y=\"72\" width=\"12\" height=\"10\" fill=\"#7c3aed\"/>\n  <text x=\"146\" y=\"174\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#991b1b\">Receptors removed -> Less sensitive</text>\n  <!-- Right: Agonist vs Antagonist -->\n  <rect x=\"288\" y=\"34\" width=\"252\" height=\"156\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"1.4\"/>\n  <text x=\"414\" y=\"54\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1e293b\">Agonist vs Antagonist Drugs</text>\n  <!-- Agonist -->\n  <rect x=\"304\" y=\"68\" width=\"220\" height=\"48\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#10b981\"/>\n  <text x=\"318\" y=\"88\" font-size=\"10.5\" font-weight=\"700\" fill=\"#047857\">✓ Agonist Drug</text>\n  <text x=\"318\" y=\"104\" font-size=\"9.5\" fill=\"#065f46\">Binds receptor &amp; ACTIVATES response</text>\n  <!-- Antagonist -->\n  <rect x=\"304\" y=\"126\" width=\"220\" height=\"48\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\"/>\n  <text x=\"318\" y=\"146\" font-size=\"10.5\" font-weight=\"700\" fill=\"#b91c1c\">✕ Antagonist Drug</text>\n  <text x=\"318\" y=\"162\" font-size=\"9.5\" fill=\"#7f1d1d\">Binds receptor &amp; INHIBITS / blocks it</text>\n</svg>", "svg_gprotein": "<svg viewBox=\"0 0 560 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">Metabotropic Receptor &amp; G-Protein Activation Cycle</text>\n  <!-- Plasma membrane band -->\n  <rect x=\"20\" y=\"72\" width=\"520\" height=\"24\" rx=\"6\" fill=\"#bfdbfe\" stroke=\"#3b82f6\"/>\n  <text x=\"42\" y=\"88\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1e40af\">Plasma Membrane</text>\n  <!-- Step 1: Inactive -->\n  <rect x=\"135\" y=\"56\" width=\"36\" height=\"54\" rx=\"8\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"1.8\"/>\n  <circle cx=\"153\" cy=\"124\" r=\"12\" fill=\"#f97316\"/><text x=\"153\" y=\"128\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#fff\">α</text>\n  <circle cx=\"132\" cy=\"124\" r=\"9\" fill=\"#ec4899\"/><circle cx=\"116\" cy=\"124\" r=\"9\" fill=\"#8b5cf6\"/>\n  <text x=\"153\" y=\"148\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#9a3412\">GDP (Inactive)</text>\n  <!-- Arrow -->\n  <text x=\"218\" y=\"114\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">→</text>\n  <!-- Step 2 & 3: Active -->\n  <polygon points=\"274,40 294,40 284,56\" fill=\"#10b981\"/>\n  <rect x=\"266\" y=\"56\" width=\"36\" height=\"54\" rx=\"8\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"1.8\"/>\n  <circle cx=\"268\" cy=\"124\" r=\"9\" fill=\"#ec4899\"/><circle cx=\"252\" cy=\"124\" r=\"9\" fill=\"#8b5cf6\"/>\n  <circle cx=\"332\" cy=\"124\" r=\"14\" fill=\"#ea580c\" stroke=\"#7c2d12\" stroke-width=\"2\"/><text x=\"332\" y=\"128\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#fff\">α</text>\n  <text x=\"332\" y=\"150\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#059669\">GTP (Active!)</text>\n  <!-- Target Enzyme -->\n  <rect x=\"385\" y=\"106\" width=\"145\" height=\"58\" rx=\"9\" fill=\"#ecfdf5\" stroke=\"#10b981\" stroke-width=\"1.5\"/>\n  <text x=\"457\" y=\"126\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#047857\">Adenylate Cyclase</text>\n  <text x=\"457\" y=\"142\" text-anchor=\"middle\" font-size=\"10\" fill=\"#065f46\">ATP → cAMP → Protein Kinase</text>\n  <text x=\"457\" y=\"156\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#059669\">Signal Amplification!</text>\n  <!-- Footer -->\n  <text x=\"280\" y=\"192\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">Off-Switch: Hormone leaves -> Pi removed from GTP -> α-GDP rejoins β &amp; γ</text>\n</svg>", "svg_pituitary_conn": "<svg viewBox=\"0 0 560 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">Hypothalamus–Pituitary Dual Connection (Portal vs Tract)</text>\n  <!-- Hypothalamus top -->\n  <rect x=\"170\" y=\"30\" width=\"220\" height=\"32\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.5\"/>\n  <text x=\"280\" y=\"50\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#92400e\">Hypothalamus</text>\n  <!-- Left: Anterior Pituitary + Portal System -->\n  <rect x=\"24\" y=\"88\" width=\"240\" height=\"102\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <text x=\"144\" y=\"108\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#991b1b\">Anterior Pituitary (Adenohypophysis)</text>\n  <text x=\"144\" y=\"128\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#dc2626\">Hypothalamohypophyseal Portal System</text>\n  <text x=\"144\" y=\"144\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#7f1d1d\">(Primary -> Portal Veins -> Secondary Capillaries)</text>\n  <text x=\"144\" y=\"164\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">Receives: GHRH, GHIH, TRH, CRH, GnRH, PIH</text>\n  <text x=\"144\" y=\"179\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#991b1b\">Secretes: GH, TSH, ACTH, FSH, LH, PRL, MSH</text>\n  <line x1=\"220\" y1=\"62\" x2=\"180\" y2=\"88\" stroke=\"#dc2626\" stroke-width=\"4\"/>\n  <!-- Right: Posterior Pituitary + Nerve Tract -->\n  <rect x=\"296\" y=\"88\" width=\"240\" height=\"102\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n  <text x=\"416\" y=\"108\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#1e40af\">Posterior Pituitary (Neurohypophysis)</text>\n  <text x=\"416\" y=\"128\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#2563eb\">Hypothalamohypophyseal Nerve Tract</text>\n  <text x=\"416\" y=\"144\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#1e3a8a\">(NO Portal System — Direct Axons via Infundibulum)</text>\n  <text x=\"416\" y=\"164\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">Made in Supraoptic &amp; Paraventricular Nuclei</text>\n  <text x=\"416\" y=\"179\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1e40af\">Stores &amp; Releases: ADH &amp; Oxytocin (OT)</text>\n  <line x1=\"340\" y1=\"62\" x2=\"380\" y2=\"88\" stroke=\"#2563eb\" stroke-width=\"4\" stroke-dasharray=\"5,2\"/>\n</svg>", "svg_post_pit": "<svg viewBox=\"0 0 560 195\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">Posterior Pituitary Hormones: ADH (Vasopressin) &amp; Oxytocin</text>\n  <!-- ADH -->\n  <rect x=\"24\" y=\"34\" width=\"248\" height=\"146\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#0284c7\" stroke-width=\"1.5\"/>\n  <text x=\"148\" y=\"55\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0369a1\">1. Antidiuretic Hormone (ADH)</text>\n  <text x=\"148\" y=\"72\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"600\" fill=\"#0284c7\">(Also called Vasopressin)</text>\n  <text x=\"38\" y=\"96\" font-size=\"10\" fill=\"#0c4a6e\">• Target: <tspan font-weight=\"700\">Kidney tubules</tspan></text>\n  <text x=\"38\" y=\"114\" font-size=\"10\" fill=\"#0c4a6e\">• Action: ↑ Water reabsorption</text>\n  <text x=\"48\" y=\"129\" font-size=\"10\" fill=\"#0c4a6e\">-> Decreases urine volume (Diuresis)</text>\n  <text x=\"38\" y=\"150\" font-size=\"10\" fill=\"#0c4a6e\">• High dose: <tspan font-weight=\"700\">Vasoconstriction</tspan></text>\n  <!-- Oxytocin -->\n  <rect x=\"288\" y=\"34\" width=\"248\" height=\"146\" rx=\"10\" fill=\"#fdf2f8\" stroke=\"#db2777\" stroke-width=\"1.5\"/>\n  <text x=\"412\" y=\"55\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#9d174d\">2. Oxytocin (OT)</text>\n  <text x=\"412\" y=\"72\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"600\" fill=\"#be185d\">(Small Peptide Hormone)</text>\n  <text x=\"302\" y=\"96\" font-size=\"10\" fill=\"#831843\">• Uterus: Smooth muscle contraction</text>\n  <text x=\"312\" y=\"111\" font-size=\"9.5\" fill=\"#831843\">(Childbirth delivery &amp; menstruation)</text>\n  <text x=\"302\" y=\"131\" font-size=\"10\" fill=\"#831843\">• Breasts: <tspan font-weight=\"700\">Milk let-down / ejection</tspan></text>\n  <text x=\"302\" y=\"150\" font-size=\"10\" fill=\"#831843\">• Brain: ↓ Stress/anxiety, ↑ Pain threshold</text>\n</svg>", "svg_gh_axis": "<svg viewBox=\"0 0 560 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">Growth Hormone (GH) Regulation &amp; Somatomedins (IGF-I/II)</text>\n  <!-- Stimuli -->\n  <rect x=\"22\" y=\"38\" width=\"136\" height=\"62\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#f59e0b\" stroke-width=\"1.4\"/>\n  <text x=\"90\" y=\"56\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#92400e\">Triggers ↑ GH:</text>\n  <text x=\"90\" y=\"72\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#78350f\">• Deep Sleep (Peak)</text>\n  <text x=\"90\" y=\"86\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#78350f\">• Low Glucose / Fast / Stress</text>\n  <!-- Hypothalamus & Pituitary -->\n  <rect x=\"186\" y=\"38\" width=\"150\" height=\"62\" rx=\"8\" fill=\"#ede9fe\" stroke=\"#7c3aed\" stroke-width=\"1.4\"/>\n  <text x=\"261\" y=\"56\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#5b21b6\">↑ GHRH  |  ↓ GHIH</text>\n  <text x=\"261\" y=\"74\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4c1d95\">Anterior Pituitary -> GH</text>\n  <text x=\"261\" y=\"90\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#dc2626\">(Negative Feedback loop)</text>\n  <!-- Direct vs Indirect -->\n  <rect x=\"364\" y=\"38\" width=\"174\" height=\"148\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#10b981\" stroke-width=\"1.5\"/>\n  <text x=\"451\" y=\"56\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#047857\">Target Tissue Effects</text>\n  <text x=\"374\" y=\"76\" font-size=\"9.5\" fill=\"#065f46\">• Direct: Epiphyseal plates</text>\n  <text x=\"374\" y=\"92\" font-size=\"9.5\" fill=\"#065f46\">• ↑ Protein synthesis, ↓ breakdown</text>\n  <text x=\"374\" y=\"108\" font-size=\"9.5\" fill=\"#065f46\">• ↑ Lipolysis (fatty acids)</text>\n  <text x=\"374\" y=\"124\" font-size=\"9.5\" fill=\"#065f46\">• ↑ Liver glucose synthesis</text>\n  <rect x=\"374\" y=\"136\" width=\"154\" height=\"40\" rx=\"6\" fill=\"#d1fae5\" stroke=\"#059669\"/>\n  <text x=\"451\" y=\"152\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#064e3b\">Indirect via Liver:</text>\n  <text x=\"451\" y=\"167\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#047857\">Somatomedins (IGF-I &amp; II)</text>\n  <!-- Arrows -->\n  <text x=\"163\" y=\"74\" font-size=\"16\" font-weight=\"700\" fill=\"#d97706\">→</text>\n  <text x=\"342\" y=\"74\" font-size=\"16\" font-weight=\"700\" fill=\"#7c3aed\">→</text>\n  <!-- Bottom summary -->\n  <rect x=\"22\" y=\"116\" width=\"314\" height=\"70\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/>\n  <text x=\"179\" y=\"136\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1e293b\">Why Liver IGF-I &amp; IGF-II Matter:</text>\n  <text x=\"179\" y=\"154\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">Stimulate cartilage/bone growth &amp; skeletal muscle protein synthesis.</text>\n  <text x=\"179\" y=\"170\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"600\" fill=\"#b91c1c\">Without IGFs, normal GH alone cannot drive full bone growth!</text>\n</svg>", "svg_thyroid_synth": "<svg viewBox=\"0 0 560 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">Thyroid Follicle Cell: T3 (10%) &amp; T4 (90%) Synthesis Steps</text>\n  <!-- Blood -->\n  <rect x=\"20\" y=\"38\" width=\"90\" height=\"148\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n  <text x=\"65\" y=\"60\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#991b1b\">Blood</text>\n  <text x=\"65\" y=\"92\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#b91c1c\">I- (Iodide)</text>\n  <text x=\"65\" y=\"148\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#059669\">← T3 &amp; T4</text>\n  <!-- Follicle Cell -->\n  <rect x=\"122\" y=\"38\" width=\"236\" height=\"148\" rx=\"8\" fill=\"#fef9c3\" stroke=\"#ca8a04\" stroke-width=\"1.5\"/>\n  <text x=\"240\" y=\"56\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#854d0e\">Thyroid Follicle Cell</text>\n  <!-- Symporter -->\n  <rect x=\"108\" y=\"76\" width=\"28\" height=\"24\" rx=\"5\" fill=\"#f59e0b\" stroke=\"#92400e\"/>\n  <text x=\"122\" y=\"91\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#fff\">Na+/I-</text>\n  <text x=\"240\" y=\"84\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#713f12\">1. Secondary Active Symport (I- in)</text>\n  <text x=\"240\" y=\"106\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#713f12\">3. Synthesize Thyroglobulin → Lumen</text>\n  <text x=\"240\" y=\"132\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#713f12\">5. Endocytosis of Thyroglobulin back in</text>\n  <text x=\"240\" y=\"152\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#b45309\">6. Lysosome fuses -> releases T3, T4, AA</text>\n  <text x=\"240\" y=\"172\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#047857\">7. T3/T4 secreted to blood; AA recycled</text>\n  <!-- Follicle Lumen -->\n  <rect x=\"370\" y=\"38\" width=\"170\" height=\"148\" rx=\"8\" fill=\"#fce7f3\" stroke=\"#db2777\" stroke-width=\"1.5\"/>\n  <text x=\"455\" y=\"58\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#9d174d\">Follicle Lumen (Colloid)</text>\n  <text x=\"455\" y=\"92\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#831843\">2. I- → I0 (Iodine)</text>\n  <text x=\"455\" y=\"122\" text-anchor=\"middle\" font-size=\"10\" fill=\"#831843\">4. I0 joins Tyrosines</text>\n  <text x=\"455\" y=\"138\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#be185d\">within Thyroglobulin</text>\n  <text x=\"455\" y=\"156\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#be185d\">-> Forms T3 &amp; T4</text>\n</svg>", "svg_thyroid_axis": "<svg viewBox=\"0 0 560 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">HPT Axis: Cold Stimulation, Nuclear Action &amp; Negative Feedback</text>\n  <!-- Left cascade -->\n  <rect x=\"24\" y=\"36\" width=\"224\" height=\"32\" rx=\"7\" fill=\"#dbeafe\" stroke=\"#2563eb\"/>\n  <text x=\"136\" y=\"56\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1e40af\">Cold ↑ TRH  |  Stress/Starvation ↓ TRH</text>\n  <rect x=\"64\" y=\"82\" width=\"144\" height=\"28\" rx=\"7\" fill=\"#ede9fe\" stroke=\"#7c3aed\"/>\n  <text x=\"136\" y=\"100\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#5b21b6\">Anterior Pituitary -> TSH</text>\n  <rect x=\"64\" y=\"124\" width=\"144\" height=\"28\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/>\n  <text x=\"136\" y=\"142\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#991b1b\">Thyroid -> T3 &amp; T4</text>\n  <text x=\"136\" y=\"79\" text-anchor=\"middle\" font-size=\"12\" fill=\"#2563eb\">↓</text>\n  <text x=\"136\" y=\"121\" text-anchor=\"middle\" font-size=\"12\" fill=\"#7c3aed\">↓</text>\n  <text x=\"136\" y=\"174\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#dc2626\">↺ Negative Feedback inhibits TRH &amp; TSH</text>\n  <!-- Right cellular effects -->\n  <rect x=\"272\" y=\"36\" width=\"264\" height=\"148\" rx=\"10\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.4\"/>\n  <text x=\"404\" y=\"56\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">Nuclear Receptor Mechanism:</text>\n  <text x=\"286\" y=\"78\" font-size=\"10\" fill=\"#334155\">• Diffuses into nucleus -> binds DNA</text>\n  <text x=\"286\" y=\"96\" font-size=\"10\" font-weight=\"700\" fill=\"#7c3aed\">• New protein synthesis = up to 1 week</text>\n  <text x=\"296\" y=\"110\" font-size=\"9.5\" fill=\"#475569\">for maximal clinical response!</text>\n  <text x=\"286\" y=\"132\" font-size=\"10\" fill=\"#047857\">• ↑ Na+/K+ pump &amp; ATP heat production</text>\n  <text x=\"286\" y=\"150\" font-size=\"10\" fill=\"#047857\">• ↑ Metabolic rate by 60%–100%</text>\n  <text x=\"286\" y=\"168\" font-size=\"10\" fill=\"#334155\">• Normal bone, hair, teeth &amp; brain maturation</text>\n</svg>", "svg_calcium": "<svg viewBox=\"0 0 560 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">Blood Calcium (Ca2+) Regulation: PTH vs Calcitonin</text>\n  <!-- PTH -->\n  <rect x=\"20\" y=\"34\" width=\"290\" height=\"156\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#10b981\" stroke-width=\"1.5\"/>\n  <text x=\"165\" y=\"54\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#047857\">PTH (4 Parathyroid Glands) — ↑ Blood Ca2+</text>\n  <text x=\"34\" y=\"78\" font-size=\"10\" fill=\"#065f46\">1. <tspan font-weight=\"700\">Bone:</tspan> ↑ Osteoclasts (breakdown bone)</text>\n  <text x=\"46\" y=\"93\" font-size=\"9.5\" fill=\"#065f46\">&amp; marrow stem cells -> more osteoclasts</text>\n  <text x=\"34\" y=\"114\" font-size=\"10\" fill=\"#065f46\">2. <tspan font-weight=\"700\">Kidneys:</tspan> ↑ Ca2+ reabsorption</text>\n  <text x=\"46\" y=\"129\" font-size=\"9.5\" fill=\"#065f46\">&amp; ↑ Phosphate excretion in urine</text>\n  <text x=\"34\" y=\"150\" font-size=\"10\" fill=\"#065f46\">3. <tspan font-weight=\"700\">Intestine:</tspan> ↑ Active Vitamin D</text>\n  <text x=\"46\" y=\"165\" font-size=\"9.5\" fill=\"#065f46\">-> Ca2+ transport proteins in small intestine</text>\n  <!-- Calcitonin -->\n  <rect x=\"326\" y=\"34\" width=\"214\" height=\"156\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/>\n  <text x=\"433\" y=\"54\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1d4ed8\">Calcitonin — ↓ Blood Ca2+</text>\n  <text x=\"433\" y=\"74\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"600\" fill=\"#1e40af\">(Thyroid Parafollicular C-Cells)</text>\n  <text x=\"340\" y=\"102\" font-size=\"10\" fill=\"#1e3a8a\">• Triggered by HIGH blood Ca2+</text>\n  <text x=\"340\" y=\"122\" font-size=\"10\" fill=\"#1e3a8a\">• Binds osteoclast receptors &amp;</text>\n  <text x=\"348\" y=\"137\" font-size=\"10\" font-weight=\"700\" fill=\"#1d4ed8\">INHIBITS bone breakdown</text>\n  <text x=\"340\" y=\"162\" font-size=\"9.5\" fill=\"#475569\">Note: PTH is more important than</text>\n  <text x=\"340\" y=\"176\" font-size=\"9.5\" fill=\"#475569\">Calcitonin for Ca2+ homeostasis</text>\n</svg>", "svg_adrenal_medulla": "<svg viewBox=\"0 0 560 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">Adrenal Medulla (80% Epinephrine / 20% NE): Fight-or-Flight</text>\n  <!-- Left trigger -->\n  <rect x=\"20\" y=\"38\" width=\"166\" height=\"144\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#f59e0b\" stroke-width=\"1.5\"/>\n  <text x=\"103\" y=\"58\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#92400e\">Sympathetic Drive</text>\n  <text x=\"103\" y=\"80\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#78350f\">Stress • Exercise • Injury</text>\n  <text x=\"103\" y=\"96\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#78350f\">Low Blood Glucose</text>\n  <text x=\"103\" y=\"122\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#b45309\">↓ Preganglionic</text>\n  <text x=\"103\" y=\"142\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#dc2626\">Adrenal Medulla</text>\n  <text x=\"103\" y=\"162\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#991b1b\">80% Epi + 20% NE</text>\n  <!-- Right vascular split -->\n  <rect x=\"208\" y=\"38\" width=\"332\" height=\"66\" rx=\"9\" fill=\"#ecfdf5\" stroke=\"#10b981\" stroke-width=\"1.5\"/>\n  <text x=\"374\" y=\"58\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#047857\">VASODILATION (Blood Flow ↑↑↑)</text>\n  <text x=\"374\" y=\"76\" text-anchor=\"middle\" font-size=\"10\" fill=\"#065f46\">Heart • Lungs • Skeletal Muscles</text>\n  <text x=\"374\" y=\"93\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#059669\">+ ↑ Heart Rate, ↑ BP, ↑ Liver Glucose &amp; Fatty Acids</text>\n  <rect x=\"208\" y=\"116\" width=\"332\" height=\"66\" rx=\"9\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/>\n  <text x=\"374\" y=\"136\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#b91c1c\">VASOCONSTRICTION (Blood Flow ↓↓↓)</text>\n  <text x=\"374\" y=\"154\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7f1d1d\">Internal Viscera (Stomach, Intestine, Kidneys) &amp; Skin</text>\n  <text x=\"374\" y=\"171\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#991b1b\">Redirects blood toward active muscles &amp; heart</text>\n</svg>", "svg_adrenal_cortex": "<svg viewBox=\"0 0 560 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">Adrenal Cortex 3 Layers &amp; Aldosterone Kidney Action</text>\n  <!-- 3 layers stacked -->\n  <rect x=\"22\" y=\"36\" width=\"230\" height=\"44\" rx=\"7\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.5\"/>\n  <text x=\"137\" y=\"54\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#92400e\">1. Zona Glomerulosa</text>\n  <text x=\"137\" y=\"70\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#78350f\">Mineralocorticoids (Aldosterone)</text>\n  <rect x=\"22\" y=\"88\" width=\"230\" height=\"44\" rx=\"7\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.4\"/>\n  <text x=\"137\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1e40af\">2. Zona Fasciculata</text>\n  <text x=\"137\" y=\"122\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#1e3a8a\">Glucocorticoids (Cortisol, Cortisone)</text>\n  <rect x=\"22\" y=\"140\" width=\"230\" height=\"44\" rx=\"7\" fill=\"#fce7f3\" stroke=\"#db2777\" stroke-width=\"1.4\"/>\n  <text x=\"137\" y=\"158\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#9d174d\">3. Zona Reticularis</text>\n  <text x=\"137\" y=\"174\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#831843\">Androgens (Testosterone precursor)</text>\n  <!-- Right: Aldosterone box -->\n  <rect x=\"274\" y=\"36\" width=\"266\" height=\"148\" rx=\"10\" fill=\"#ffffff\" stroke=\"#d97706\" stroke-width=\"1.5\"/>\n  <text x=\"407\" y=\"56\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#b45309\">Excess Aldosterone on Kidneys:</text>\n  <text x=\"288\" y=\"80\" font-size=\"10.5\" font-weight=\"700\" fill=\"#047857\">↑ Na+ Reabsorption (+ H2O via ADH)</text>\n  <text x=\"298\" y=\"96\" font-size=\"9.5\" fill=\"#334155\">-> ↑ Blood volume &amp; ↑ Blood Pressure</text>\n  <text x=\"288\" y=\"120\" font-size=\"10.5\" font-weight=\"700\" fill=\"#dc2626\">↑ K+ Excretion (Blood K+ ↓)</text>\n  <text x=\"288\" y=\"142\" font-size=\"10.5\" font-weight=\"700\" fill=\"#7c3aed\">↑ H+ Excretion (Blood H+ ↓)</text>\n  <text x=\"298\" y=\"159\" font-size=\"9.5\" font-weight=\"700\" fill=\"#5b21b6\">-> Causes ALKALOSIS (pH &gt; 7.45)</text>\n</svg>", "svg_hpa_axis": "<svg viewBox=\"0 0 560 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">HPA Axis: Cortisol Feedback &amp; Exogenous Cortisone Effect</text>\n  <rect x=\"30\" y=\"38\" width=\"160\" height=\"32\" rx=\"7\" fill=\"#fef3c7\" stroke=\"#d97706\"/>\n  <text x=\"110\" y=\"58\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#92400e\">Hypothalamus -> CRH</text>\n  <rect x=\"30\" y=\"88\" width=\"160\" height=\"32\" rx=\"7\" fill=\"#ede9fe\" stroke=\"#7c3aed\"/>\n  <text x=\"110\" y=\"108\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#5b21b6\">Anterior Pituitary -> ACTH</text>\n  <rect x=\"30\" y=\"138\" width=\"160\" height=\"36\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/>\n  <text x=\"110\" y=\"155\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#991b1b\">Adrenal Cortex (Zona Fasc.)</text>\n  <text x=\"110\" y=\"168\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#7f1d1d\">-> Cortisol</text>\n  <text x=\"110\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#d97706\">↓</text>\n  <text x=\"110\" y=\"134\" text-anchor=\"middle\" font-size=\"12\" fill=\"#7c3aed\">↓</text>\n  <!-- Right panel -->\n  <rect x=\"220\" y=\"38\" width=\"318\" height=\"140\" rx=\"10\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.4\"/>\n  <text x=\"379\" y=\"58\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#b91c1c\">High Cortisol / Long-Term Cortisone:</text>\n  <text x=\"234\" y=\"80\" font-size=\"10\" fill=\"#1e293b\">1. <tspan font-weight=\"700\" fill=\"#dc2626\">Negative Feedback:</tspan> Strongly inhibits CRH &amp; ACTH</text>\n  <text x=\"234\" y=\"100\" font-size=\"10\" fill=\"#1e293b\">2. <tspan font-weight=\"700\" fill=\"#b91c1c\">No ACTH -> Adrenal Cortex ATROPHY</tspan></text>\n  <text x=\"234\" y=\"122\" font-size=\"10\" fill=\"#334155\">3. Metabolic: ↑ Fat/protein breakdown, ↑ Blood Glucose</text>\n  <text x=\"234\" y=\"142\" font-size=\"10\" fill=\"#047857\">4. Anti-inflammatory: ↓ WBCs &amp; chemical mediators</text>\n  <text x=\"246\" y=\"158\" font-size=\"9.5\" fill=\"#475569\">(Used in asthma, rheumatoid arthritis, allergies)</text>\n</svg>", "svg_pancreas_ketones": "<svg viewBox=\"0 0 560 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">Low Insulin -> Fatty Acids -> Liver Ketone Bodies -> Acidosis</text>\n  <!-- Step 1 -->\n  <rect x=\"20\" y=\"42\" width=\"115\" height=\"96\" rx=\"9\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/>\n  <text x=\"77\" y=\"64\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#991b1b\">Low Insulin</text>\n  <text x=\"77\" y=\"86\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#7f1d1d\">Adipose breaks</text>\n  <text x=\"77\" y=\"100\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#7f1d1d\">down fat -></text>\n  <text x=\"77\" y=\"118\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#b91c1c\">↑ Fatty Acids</text>\n  <text x=\"142\" y=\"96\" font-size=\"16\" font-weight=\"700\" fill=\"#dc2626\">→</text>\n  <!-- Step 2 -->\n  <rect x=\"160\" y=\"42\" width=\"184\" height=\"96\" rx=\"9\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.5\"/>\n  <text x=\"252\" y=\"62\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#92400e\">Liver Ketogenesis</text>\n  <text x=\"252\" y=\"82\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#78350f\">• Acetoacetic acid</text>\n  <text x=\"252\" y=\"97\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#78350f\">• Acetone</text>\n  <text x=\"252\" y=\"112\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#78350f\">• β-Hydroxybutyric acid</text>\n  <text x=\"252\" y=\"128\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#b45309\">(+ Cholesterol &amp; Triglycerides)</text>\n  <text x=\"351\" y=\"96\" font-size=\"16\" font-weight=\"700\" fill=\"#dc2626\">→</text>\n  <!-- Step 3 -->\n  <rect x=\"370\" y=\"42\" width=\"170\" height=\"96\" rx=\"9\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/>\n  <text x=\"455\" y=\"64\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#5b21b6\">Clinical Impact</text>\n  <text x=\"455\" y=\"86\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#dc2626\">Ketones are ACIDS</text>\n  <text x=\"455\" y=\"104\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#b91c1c\">-> Blood pH Drops</text>\n  <text x=\"455\" y=\"122\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#7c3aed\">Diabetic ACIDOSIS</text>\n  <!-- Bottom note -->\n  <rect x=\"20\" y=\"150\" width=\"520\" height=\"34\" rx=\"7\" fill=\"#eff6ff\" stroke=\"#3b82f6\"/>\n  <text x=\"280\" y=\"171\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#1e40af\">Key Note: Most of the nervous system does NOT require insulin for glucose uptake!</text>\n</svg>", "svg_insulin_glucagon": "<svg viewBox=\"0 0 560 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">Pancreatic Islets: High-Protein Meal &amp; Autonomic Control</text>\n  <!-- Beta cell / Insulin -->\n  <rect x=\"24\" y=\"34\" width=\"248\" height=\"150\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#10b981\" stroke-width=\"1.5\"/>\n  <text x=\"148\" y=\"54\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#047857\">β Cells -> Insulin (↓ Glucose)</text>\n  <text x=\"38\" y=\"78\" font-size=\"10\" fill=\"#065f46\">• Stimulated by: ↑ Glucose, ↑ Amino</text>\n  <text x=\"48\" y=\"93\" font-size=\"10\" fill=\"#065f46\">acids, <tspan font-weight=\"700\">Parasympathetic</tspan>, GI hormones</text>\n  <text x=\"48\" y=\"107\" font-size=\"9.5\" fill=\"#059669\">(Gastrin, Secretin, CCK)</text>\n  <text x=\"38\" y=\"128\" font-size=\"10\" fill=\"#b91c1c\">• Inhibited by: <tspan font-weight=\"700\">Sympathetic</tspan> / Epi</text>\n  <text x=\"38\" y=\"150\" font-size=\"10\" font-weight=\"700\" fill=\"#047857\">• Protein meal: ↑ AA uptake -> Protein</text>\n  <!-- Alpha cell / Glucagon -->\n  <rect x=\"288\" y=\"34\" width=\"248\" height=\"150\" rx=\"10\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"1.5\"/>\n  <text x=\"412\" y=\"54\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#c2410c\">α Cells -> Glucagon (↑ Glucose)</text>\n  <text x=\"302\" y=\"78\" font-size=\"10\" fill=\"#7c2d12\">• Stimulated by: ↓ Glucose, Certain</text>\n  <text x=\"312\" y=\"93\" font-size=\"10\" fill=\"#7c2d12\">Amino acids, <tspan font-weight=\"700\">Sympathetic</tspan></text>\n  <text x=\"302\" y=\"114\" font-size=\"10\" fill=\"#7c2d12\">• Travels via Hepatic Portal System</text>\n  <text x=\"302\" y=\"132\" font-size=\"10\" fill=\"#7c2d12\">• G-protein + cAMP -> Liver glycogenolysis</text>\n  <text x=\"302\" y=\"152\" font-size=\"10\" font-weight=\"700\" fill=\"#c2410c\">• Protein meal: Liver converts AA -> Glucose</text>\n</svg>", "svg_exercise": "<svg viewBox=\"0 0 560 195\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">Prolonged Exercise: Hormonal Fuel Shift &amp; Brain Protection</text>\n  <rect x=\"22\" y=\"36\" width=\"166\" height=\"142\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n  <text x=\"105\" y=\"56\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#1d4ed8\">1. Insulin Drops ↓</text>\n  <text x=\"105\" y=\"80\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#1e3a8a\">Most tissues reduce</text>\n  <text x=\"105\" y=\"96\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#1e3a8a\">glucose uptake -></text>\n  <text x=\"105\" y=\"122\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1d4ed8\">Conserves Glucose</text>\n  <text x=\"105\" y=\"138\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1d4ed8\">for the Brain!</text>\n  <rect x=\"198\" y=\"36\" width=\"166\" height=\"142\" rx=\"10\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.5\"/>\n  <text x=\"281\" y=\"56\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#b45309\">2. Epi, Glucagon,</text>\n  <text x=\"281\" y=\"72\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#b45309\">Cortisol &amp; GH ↑</text>\n  <text x=\"281\" y=\"98\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#78350f\">Mobilize blood Fatty Acids</text>\n  <text x=\"281\" y=\"122\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#b45309\">Muscles Shift to</text>\n  <text x=\"281\" y=\"138\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#b45309\">Fat Metabolism</text>\n  <rect x=\"374\" y=\"36\" width=\"166\" height=\"142\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#10b981\" stroke-width=\"1.5\"/>\n  <text x=\"457\" y=\"56\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#047857\">3. GH Protects</text>\n  <text x=\"457\" y=\"72\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#047857\">Muscle Protein</text>\n  <text x=\"457\" y=\"98\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#065f46\">↑ Protein synthesis</text>\n  <text x=\"457\" y=\"114\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#065f46\">↓ Protein breakdown</text>\n  <text x=\"457\" y=\"140\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#047857\">Muscle protein NOT</text>\n  <text x=\"457\" y=\"156\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#047857\">used as fuel!</text>\n</svg>", "svg_pineal": "<svg viewBox=\"0 0 560 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">Pineal Gland: Light/Dark Pathway, Melatonin &amp; Puberty</text>\n  <!-- Top flow -->\n  <rect x=\"24\" y=\"36\" width=\"110\" height=\"44\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#f59e0b\"/>\n  <text x=\"79\" y=\"55\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#92400e\">Retina (Eye)</text>\n  <text x=\"79\" y=\"70\" text-anchor=\"middle\" font-size=\"9\" fill=\"#78350f\">Dark ↑ | Light ↓</text>\n  <text x=\"142\" y=\"63\" font-size=\"14\" font-weight=\"700\" fill=\"#64748b\">→</text>\n  <rect x=\"160\" y=\"36\" width=\"142\" height=\"44\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\"/>\n  <text x=\"231\" y=\"55\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#1e40af\">Hypothalamus -></text>\n  <text x=\"231\" y=\"70\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#1e3a8a\">Sympathetic Pathway</text>\n  <text x=\"310\" y=\"63\" font-size=\"14\" font-weight=\"700\" fill=\"#64748b\">→</text>\n  <rect x=\"328\" y=\"36\" width=\"210\" height=\"44\" rx=\"8\" fill=\"#1e1b4b\" stroke=\"#6366f1\"/>\n  <text x=\"433\" y=\"55\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#e0e7ff\">Pineal Gland -> Melatonin</text>\n  <text x=\"433\" y=\"70\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#c7d2fe\">Inhibits GnRH -> ↓ LH &amp; FSH</text>\n  <!-- Bottom Tumor Comparison -->\n  <rect x=\"24\" y=\"98\" width=\"248\" height=\"86\" rx=\"9\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.4\"/>\n  <text x=\"148\" y=\"118\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#b91c1c\">Tumor DESTROYS Pineal Gland</text>\n  <text x=\"148\" y=\"138\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7f1d1d\">Low/No Melatonin -> No GnRH brake</text>\n  <text x=\"148\" y=\"160\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#dc2626\">-> Early Sexual Development</text>\n  <rect x=\"290\" y=\"98\" width=\"248\" height=\"86\" rx=\"9\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.4\"/>\n  <text x=\"414\" y=\"118\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#5b21b6\">Tumor SECRETES Excess Melatonin</text>\n  <text x=\"414\" y=\"138\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4c1d95\">Strong GnRH/LH/FSH suppression</text>\n  <text x=\"414\" y=\"160\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#7c3aed\">-> Retarded Sexual Development</text>\n</svg>", "svg_other_organs": "<svg viewBox=\"0 0 560 195\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">Other Endocrine Organs &amp; Specialized Hormones</text>\n  <!-- Kidneys -->\n  <rect x=\"20\" y=\"36\" width=\"166\" height=\"142\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <text x=\"103\" y=\"58\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#991b1b\">Kidneys (Cortex)</text>\n  <text x=\"103\" y=\"84\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#dc2626\">Erythropoietin</text>\n  <text x=\"103\" y=\"106\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#7f1d1d\">Low renal O2 -></text>\n  <text x=\"103\" y=\"122\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#7f1d1d\">Red bone marrow -></text>\n  <text x=\"103\" y=\"140\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#b91c1c\">↑ RBC Production</text>\n  <!-- Placenta -->\n  <rect x=\"197\" y=\"36\" width=\"166\" height=\"142\" rx=\"10\" fill=\"#fdf2f8\" stroke=\"#db2777\" stroke-width=\"1.5\"/>\n  <text x=\"280\" y=\"58\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#9d174d\">Placenta</text>\n  <text x=\"280\" y=\"84\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#be185d\">hCG, Estrogen,</text>\n  <text x=\"280\" y=\"100\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#be185d\">Progesterone</text>\n  <text x=\"280\" y=\"124\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#831843\">hCG acts like LH;</text>\n  <text x=\"280\" y=\"140\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#9d174d\">Maintains pregnancy</text>\n  <!-- Thymus -->\n  <rect x=\"374\" y=\"36\" width=\"166\" height=\"142\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#10b981\" stroke-width=\"1.5\"/>\n  <text x=\"457\" y=\"58\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#047857\">Thymus (Upper Chest)</text>\n  <text x=\"457\" y=\"84\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#059669\">Thymosin</text>\n  <text x=\"457\" y=\"110\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#065f46\">Development &amp;</text>\n  <text x=\"457\" y=\"126\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#065f46\">maturation of</text>\n  <text x=\"457\" y=\"144\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#047857\">Immune System</text>\n</svg>", "svg_auto_para": "<svg viewBox=\"0 0 560 195\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">Autocrine vs Paracrine vs Endocrine Chemical Messengers</text>\n  <!-- Autocrine -->\n  <rect x=\"20\" y=\"36\" width=\"166\" height=\"144\" rx=\"10\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/>\n  <text x=\"103\" y=\"56\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#5b21b6\">Autocrine</text>\n  <circle cx=\"103\" cy=\"96\" r=\"20\" fill=\"#c4b5fd\" stroke=\"#6d28d9\" stroke-width=\"2\"/>\n  <path d=\"M116,80 C138,68 138,118 118,108\" fill=\"none\" stroke=\"#5b21b6\" stroke-width=\"2.5\"/>\n  <text x=\"103\" y=\"138\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#4c1d95\">Same cell / same type</text>\n  <text x=\"103\" y=\"154\" text-anchor=\"middle\" font-size=\"9\" fill=\"#475569\">Ex: Eicosanoids (PGs,</text>\n  <text x=\"103\" y=\"167\" text-anchor=\"middle\" font-size=\"9\" fill=\"#475569\">Leukotrienes, TXs)</text>\n  <!-- Paracrine -->\n  <rect x=\"197\" y=\"36\" width=\"166\" height=\"144\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n  <text x=\"280\" y=\"56\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#1d4ed8\">Paracrine</text>\n  <circle cx=\"242\" cy=\"96\" r=\"16\" fill=\"#93c5fd\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n  <text x=\"278\" y=\"100\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#2563eb\">→</text>\n  <rect x=\"298\" y=\"80\" width=\"32\" height=\"32\" rx=\"6\" fill=\"#fca5a5\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <text x=\"280\" y=\"138\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1e3a8a\">Nearby DIFFERENT type</text>\n  <text x=\"280\" y=\"154\" text-anchor=\"middle\" font-size=\"9\" fill=\"#475569\">Ex: Histamine, Clotting,</text>\n  <text x=\"280\" y=\"167\" text-anchor=\"middle\" font-size=\"9\" fill=\"#475569\">Testosterone (sperm)</text>\n  <!-- Endocrine -->\n  <rect x=\"374\" y=\"36\" width=\"166\" height=\"144\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#10b981\" stroke-width=\"1.5\"/>\n  <text x=\"457\" y=\"56\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#047857\">Endocrine</text>\n  <rect x=\"394\" y=\"88\" width=\"126\" height=\"16\" rx=\"8\" fill=\"#fecaca\" stroke=\"#dc2626\"/>\n  <text x=\"457\" y=\"100\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#991b1b\">Bloodstream →→</text>\n  <text x=\"457\" y=\"138\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#065f46\">Distant Target Cells</text>\n  <text x=\"457\" y=\"154\" text-anchor=\"middle\" font-size=\"9\" fill=\"#475569\">Ex: Testosterone -></text>\n  <text x=\"457\" y=\"167\" text-anchor=\"middle\" font-size=\"9\" fill=\"#475569\">Skeletal muscle growth</text>\n</svg>", "svg_aging_endo": "<svg viewBox=\"0 0 560 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">Effects of Aging on Major Endocrine Hormones</text>\n  <rect x=\"22\" y=\"36\" width=\"250\" height=\"148\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.4\"/>\n  <text x=\"147\" y=\"56\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#b91c1c\">Hormones That DECREASE ↓</text>\n  <text x=\"34\" y=\"78\" font-size=\"9.5\" fill=\"#7f1d1d\">• <tspan font-weight=\"700\">GH ↓:</tspan> ↓ Bone/muscle, ↑ Fat</text>\n  <text x=\"44\" y=\"92\" font-size=\"9\" fill=\"#047857\">(Regular exercise prevents decline!)</text>\n  <text x=\"34\" y=\"110\" font-size=\"9.5\" fill=\"#7f1d1d\">• <tspan font-weight=\"700\">Thymosin ↓:</tspan> Fewer mature lymphocytes</text>\n  <text x=\"44\" y=\"124\" font-size=\"9\" fill=\"#7f1d1d\">-> ↑ Infection &amp; cancer risk</text>\n  <text x=\"34\" y=\"142\" font-size=\"9.5\" fill=\"#7f1d1d\">• <tspan font-weight=\"700\">Melatonin ↓:</tspan> Altered sleep patterns</text>\n  <text x=\"34\" y=\"160\" font-size=\"9.5\" fill=\"#7f1d1d\">• <tspan font-weight=\"700\">Thyroid ↓:</tspan> ~10% elderly women</text>\n  <text x=\"34\" y=\"176\" font-size=\"9.5\" fill=\"#7f1d1d\">• <tspan font-weight=\"700\">Sex Hormones ↓:</tspan> Menopause / aging</text>\n  <!-- Right: Unchanged / Compensatory -->\n  <rect x=\"288\" y=\"36\" width=\"250\" height=\"148\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.4\"/>\n  <text x=\"413\" y=\"56\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#1d4ed8\">Key Exceptions (DO NOT Drop)</text>\n  <rect x=\"302\" y=\"68\" width=\"222\" height=\"50\" rx=\"7\" fill=\"#dbeafe\" stroke=\"#3b82f6\"/>\n  <text x=\"413\" y=\"85\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#1e3a8a\">PTH Does NOT Decrease!</text>\n  <text x=\"413\" y=\"100\" text-anchor=\"middle\" font-size=\"9\" fill=\"#1e40af\">Low Ca2+/Vit D -> ↑ PTH -></text>\n  <text x=\"413\" y=\"112\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#dc2626\">Risk of Bone Matrix Loss</text>\n  <rect x=\"302\" y=\"126\" width=\"222\" height=\"48\" rx=\"7\" fill=\"#ffffff\" stroke=\"#94a3b8\"/>\n  <text x=\"413\" y=\"143\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#334155\">Glucose Regulation:</text>\n  <text x=\"413\" y=\"157\" text-anchor=\"middle\" font-size=\"9\" fill=\"#475569\">No direct age drop, but Type 2 DM</text>\n  <text x=\"413\" y=\"169\" text-anchor=\"middle\" font-size=\"9\" fill=\"#475569\">linked to family history + weight gain</text>\n</svg>"};
+const QUESTION_BANK = [{"id": 1, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "Endocrine vs Nervous System Signaling", "svg_id": "svg_endo_vs_nerv", "question": "ក្នុងស្ថានភាពតានតឹងខ្លាំង ប្រព័ន្ធប្រសាទឆ្លើយតបត្រឹមប៉ុន្មានមិល្លីវិនាទី រីឯប្រព័ន្ធអង់ដូគ្រីនឆ្លើយតបយឺតជាងតែមានឥទ្ធិពលទូលំទូលាយ និងយូរជាង។ តើភាពខុសគ្នានៃរបៀបបញ្ជូនសញ្ញាណាពន្យល់ពីបាតុភូតនេះ?", "hint": "ប្រៀបធៀប Amplitude-modulated (កំហាប់អរម៉ូនក្នុងឈាម) ជាមួយ Frequency-modulated (ភាពញឹកញាប់នៃ Action potentials)។", "options": ["អង់ដូគ្រីនប្រើ Frequency-modulated តាមឈាម ឯប្រសាទប្រើ Amplitude តាមសរសៃ Axon", "អង់ដូគ្រីនប្រើ Amplitude-modulated តាមឈាម ឯប្រសាទប្រើ Frequency តាមសរសៃ Axon", "ប្រព័ន្ធទាំងពីរប្រើសញ្ញាអគ្គិសនីតាមឈាមដូចគ្នា តែអង់ដូគ្រីនគ្មានរ៉េសិបទ័រទេ", "ប្រសាទបញ្ចេញសារធាតុតាមឈាមពេញខ្លួន ឯអង់ដូគ្រីនភ្ជាប់ត្រង់តែលើកោសិកាមួយគត់"], "correct": 1, "rationale": "ប្រព័ន្ធអង់ដូគ្រីនដូចរលកវិទ្យុផ្សាយទូលំទូលាយតាមឈាមដោយប្រើ Amplitude-modulated signals (កំហាប់អរម៉ូនតិច = សញ្ញាខ្សោយ, កំហាប់ច្រើន = សញ្ញាខ្លាំង) ឆ្លើយតបយឺតតែយូរ (វិនាទីដល់ថ្ងៃ)។ រីឯប្រព័ន្ធប្រសាទប្រើ Frequency-modulated signals (ភាពញឹកញាប់នៃ Action potentials តាម Axon ទៅ Synapse) ឆ្លើយតបលឿនតែខ្លី និងចំគោលដៅជាក់លាក់។"}, {"id": 2, "bloom": "Evaluating", "bloom_kh": "ការវាយតម្លៃ", "topic": "Hormone Transport, Binding Proteins & Half-Life", "svg_id": "svg_transport", "question": "អ្នកជំងឺម្នាក់ត្រូវបានចាក់ Epinephrine (Water-soluble) ដែលមានប្រសិទ្ធភាពត្រឹមប៉ុន្មាននាទី ខណៈអរម៉ូនទីរ៉ូអ៊ីត T4 (Lipid-soluble) រក្សាកំហាប់ថេរក្នុងឈាមបានយូរ។ តើយន្តការដឹកជញ្ជូនណាពន្យល់ពីភាពខុសគ្នានេះ?", "hint": "ពិចារណាតួនាទី Binding proteins (ដូចជា TBG និង Albumin) ជា «អាងស្តុក» (Reservoir) ក្នុងប្លាស្មាឈាម។", "options": ["T4 ភ្ជាប់នឹង TBG/Albumin បន្ថយការបញ្ចេញចោល ឯ Epinephrine រលាយទឹកឆាប់អស់", "Epinephrine ភ្ជាប់ TBG យ៉ាងណែនក្នុងថ្លើម ឯ T4 មិនអាចចរាចរក្នុងឈាមបានទេ", "T4 មិនត្រូវបញ្ចេញតាមតម្រងនោមទេ ឯ Epinephrine ស្តុកក្នុងជាលិកាខ្លាញ់រាប់ខែ", "Epinephrine ជា Steroid ឆ្លងណៃយ៉ូភ្លាម ឯ T4 ជាប្រូតេអ៊ីនធំបំផុតក្នុងឈាម"], "correct": 0, "rationale": "អរម៉ូនរលាយក្នុងទឹក (Water-soluble ដូច Epinephrine/Proteins) នៅក្នុងឈាមត្រឹមវិនាទីទៅនាទី។ ផ្ទុយទៅវិញ អរម៉ូនរលាយក្នុងខ្លាញ់ (Lipid-soluble ដូច Steroids និង Thyroid hormones ដែល ៧០–៧៥% ភ្ជាប់ TBG និង ២០–៣០% ភ្ជាប់ Albumin) មាន Binding proteins ជាអាងស្តុក (Reservoir) បន្ថយអត្រាចេញពីឈាម ធ្វើឱ្យកម្រិតវាថេរបានយូរ។"}, {"id": 3, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "Receptor Up/Down-Regulation & Agonist/Antagonist", "svg_id": "svg_receptors_reg", "question": "អ្នកជំងឺម្នាក់ទទួលកម្រិតអរម៉ូនខ្ពស់ជាប់ជានិច្ច ធ្វើឱ្យកោសិកាគោលដៅកាត់បន្ថយចំនួនរ៉េសិបទ័រលើភ្នាស។ ក្រោយមក គ្រូពេទ្យផ្តល់ថ្នាំដែលចូលភ្ជាប់រ៉េសិបទ័រនោះតែ «រារាំង» សកម្មភាពវា។ តើបាតុភូត និងថ្នាំនោះហៅថាអ្វី?", "hint": "ថយចុះចំនួនរ៉េសិបទ័រ = Down-regulation; ថ្នាំភ្ជាប់រ៉េសិបទ័រហើយរារាំងសកម្មភាព = Antagonist (ផ្ទុយពី Agonist)។", "options": ["Up-regulation និងថ្នាំប្រភេទ Agonist ដែលជំរុញសកម្មភាពកោសិកា", "Down-regulation និងថ្នាំប្រភេទ Agonist ដែលបង្កើនការសំយោគអរម៉ូន", "Down-regulation និងថ្នាំប្រភេទ Antagonist ដែលរារាំងសកម្មភាពវា", "Up-regulation និងថ្នាំប្រភេទ Antagonist ដែលបង្កើនចំនួនរ៉េសិបទ័រ"], "correct": 2, "rationale": "Down-regulation គឺការកាត់បន្ថយចំនួនរ៉េសិបទ័រសកម្មដោយដកចេញពីភ្នាសកោសិកា (ផ្ទុយពី Up-regulation ដែលបង្កើនចំនួនរ៉េសិបទ័រ)។ ថ្នាំដែលមានទម្រង់ស្រដៀងអរម៉ូនចូលភ្ជាប់រ៉េសិបទ័រហើយរារាំងសកម្មភាពវាហៅថា Antagonist (រីឯថ្នាំដែលភ្ជាប់ហើយធ្វើឱ្យវាសកម្មហៅថា Agonist)។"}, {"id": 4, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "G-Protein Activation & Membrane vs Nuclear Receptors", "svg_id": "svg_gprotein", "question": "ពេលអរម៉ូនរលាយក្នុងទឹកភ្ជាប់នឹង Metabotropic receptor លើភ្នាសកោសិកា វាបង្កើតការឆ្លើយតបតាម G-protein (α, β, γ)។ តើដំណើរការបើក និងបិទសកម្មភាពរបស់ α subunit ប្រព្រឹត្តទៅយ៉ាងដូចម្តេច?", "hint": "ពិនិត្យជំហានទាំង ៤ នៃ G-protein៖ សភាពអសកម្មភ្ជាប់ GDP -> ពេលសកម្ម GTP ជំនួស GDP -> ពេលឈប់សកម្ម ដក Phosphate (Pi) ចេញពី GTP។", "options": ["GTP ជំនួស GDP លើ α subunit ឱ្យបំបែកខ្លួនសកម្ម; ពេលដក Pi ចេញវិញវាក្លាយជា GDP អសកម្ម", "GDP ជំនួស GTP លើ β subunit ឱ្យបំបែកខ្លួនសកម្ម; ពេលបន្ថែម Pi វាចូលណៃយ៉ូភ្ជាប់ DNA", "អរម៉ូនរលាយទឹកជ្រាបចូលណៃយ៉ូភ្លាម ដើម្បីផ្លាស់ប្តូរហ្សែន DNA ដោយមិនប្រើ G-protein ឡើយ", "Ionotropic receptor ប្រើ G-protein និង cAMP ដើម្បីបិទបើក DNA ក្នុងស្នូលកោសិកាគោលដៅ"], "correct": 0, "rationale": "នៅសភាពអសកម្ម GDP ភ្ជាប់នឹង α subunit។ ពេលអរម៉ូនរលាយទឹកភ្ជាប់ Metabotropic receptor នោះ GTP ជំនួស GDP លើ α subunit ធ្វើឱ្យ α-GTP បំបែកចេញពី β/γ ទៅភ្ញោចអង់ស៊ីម (ដូច Adenylate cyclase -> cAMP)។ ពេលអរម៉ូនរបូតចេញ ផូស្វាត (Pi) ត្រូវដកចេញពី GTP ក្លាយជា GDP វិញ ហើយ α subunit រួមជាមួយ β/γ ដូចដើម។"}, {"id": 5, "bloom": "Evaluating", "bloom_kh": "ការវាយតម្លៃ", "topic": "Hypothalamus-Pituitary Portal System vs Nerve Tract", "svg_id": "svg_pituitary_conn", "question": "ដុំសាច់មួយបានសង្កត់ផ្តាច់ប្រព័ន្ធសរសៃឈាម Hypothalamohypophyseal portal system នៅត្រង់ Infundibulum ប៉ុន្តែមិនប៉ះពាល់សរសៃប្រសាទ Hypothalamohypophyseal tract ទេ។ តើផ្នែកណានៃ Pituitary រងផលប៉ះពាល់ខ្លាំងជាងគេ?", "hint": "ញែកឱ្យដាច់ផ្លូវតភ្ជាប់ទាំងពីរ៖ Anterior pituitary ពឹងលើប្រព័ន្ធសរសៃឈាម Portal system; Posterior pituitary ពឹងលើសរសៃប្រសាទ Nerve tract។", "options": ["Posterior pituitary ឈប់បញ្ចេញ ADH និង Oxytocin ឯ Anterior pituitary ដំណើរការធម្មតា", "Anterior pituitary លែងទទួល Releasing/Inhibiting hormones ឯ Posterior នៅបញ្ចេញ ADH/OT បាន", "ផ្នែកទាំងពីរនៃ Pituitary ឈប់ផលិតអរម៉ូនភ្លាម ព្រោះ ADH ដឹកជញ្ជូនតាម Portal vessels", "គ្មានផ្នែកណារងផលប៉ះពាល់ទេ ព្រោះ Hypothalamus មិនគ្រប់គ្រង Anterior pituitary ឡើយ"], "correct": 1, "rationale": "Anterior pituitary (Adenohypophysis) ទទួល Releasing/Inhibiting hormones (GHRH, TRH, CRH, GnRH, PIH) តាមប្រព័ន្ធសរសៃឈាម Hypothalamohypophyseal portal system។ ចំណែក Posterior pituitary (Neurohypophysis) គ្មាន Portal system ទេ តែភ្ជាប់ដោយសរសៃប្រសាទ Hypothalamohypophyseal tract ដឹកនាំ ADH និង Oxytocin ចុះមកស្តុក និងបញ្ចេញ។"}, {"id": 6, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "Posterior Pituitary: ADH (Vasopressin) & Oxytocin", "svg_id": "svg_post_pit", "question": "អ្នកជំងឺម្នាក់ខូចខាតកោសិកាប្រសាទនៅ Supraoptic និង Paraventricular nuclei នៃ Hypothalamus ធ្វើឱ្យគាត់នោមច្រើនហួសប្រមាណ (Diuresis) និងស្ត្រីសម្រាលកូនខ្វះការកន្ត្រាក់ស្បូន។ តើអរម៉ូនពីរណាដែលខ្វះខាត?", "hint": "អរម៉ូន Posterior pituitary ទាំងពីរត្រូវបានផលិតនៅ Hypothalamus៖ មួយបន្ថយទឹកនោម (Vasopressin) ឯមួយទៀតកន្ត្រាក់ស្បូន និងបាញ់ទឹកដោះ។", "options": ["Aldosterone (រក្សាសូដ្យូមក្នុងឈាម) និង Prolactin (ផលិតទឹកដោះ)", "TSH (ជំរុញការសំយោគទីរ៉ូអ៊ីត) និង LH (ជំរុញការបញ្ចេញពងអូវុល)", "ADH/Vasopressin (ស្រូបទឹកតម្រងនោម) និង Oxytocin (កន្ត្រាក់ស្បូន)", "ACTH (ជំរុញក្រពេញ Adrenal) និង FSH (ជំរុញការលូតលាស់ Follicles)"], "correct": 2, "rationale": "ADH (Vasopressin) និង Oxytocin (OT) ត្រូវបានសំយោគដោយ Neurosecretory cells ក្នុង Hypothalamus រួចបញ្ចេញតាម Posterior pituitary។ ADH បង្កើនការស្រូបទឹកនៅបំពង់តម្រងនោម (ទប់ស្កាត់ Diuresis និងបង្រួមសរសៃឈាមពេលមានច្រើន) ឯ Oxytocin កន្ត្រាក់សាច់ដុំរលោងស្បូនពេលសម្រាល/មករដូវ និងបាញ់ទឹកដោះ (Milk let-down)។"}, {"id": 7, "bloom": "Evaluating", "bloom_kh": "ការវាយតម្លៃ", "topic": "Growth Hormone (GH), Somatomedins (IGF-I/II) & Rhythm", "svg_id": "svg_gh_axis", "question": "កុមារម្នាក់មានកម្រិត GH ក្នុងឈាមធម្មតា ប៉ុន្តែថ្លើមរបស់គាត់មិនអាចផលិត Somatomedins (IGF-I និង IGF-II) បានឡើយ។ តើការវាយតម្លៃផលប៉ះពាល់លើឆ្អឹង សាច់ដុំ និងពេលវេលាបញ្ចេញ GH ណាត្រឹមត្រូវ?", "hint": "GH មានសកម្មភាពប្រយោលលើឆ្អឹងខ្ចី/ឆ្អឹង/សាច់ដុំតាមរយៈ Somatomedins ពីថ្លើម; ហើយតើ GH ឡើងខ្ពស់បំផុតពេលណា?", "options": ["ការលូតលាស់ឆ្អឹងធម្មតាព្រោះ IGF មិនជួយឆ្អឹងទេ ឯ GH ឡើងខ្ពស់បំផុតក្រោយញ៉ាំបាយ", "ការលូតលាស់ឆ្អឹង-សាច់ដុំថយព្រោះខ្វះ IGF; GH ឡើងខ្ពស់ពេលគេងលក់ តមអាហារ និងហាត់ប្រាណ", "ស្ករឈាមឡើងខ្ពស់ភ្លាមព្រោះ GH តែងត្រូវជំរុញឱ្យបញ្ចេញខ្លាំងពេលស្ករឈាមឡើងខ្ពស់", "GHRH នឹងត្រូវរារាំងទាំងស្រុងដោយសារកម្រិតស្ករឈាមទាប និងភាពតានតឹង Stress រាងកាយ"], "correct": 1, "rationale": "GH ជំរុញ Epiphyseal plates, បង្កើនសំយោគប្រូតេអ៊ីន, Lipolysis និងសំយោគស្ករនៅថ្លើម។ សកម្មភាពប្រយោលសំខាន់លើឆ្អឹងខ្ចី ឆ្អឹង និងសាច់ដុំពឹងលើ Somatomedins (IGF-I & II) ផលិតដោយថ្លើម។ ធម្មតា GH ឡើងខ្ពស់បំផុតពេលគេងលង់លក់ (Deep sleep), តមអាហារ (Low blood glucose), Stress និងហាត់ប្រាណយូរ។"}, {"id": 8, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "Thyroid Hormone Synthesis (Follicle Steps & Iodide Symport)", "svg_id": "svg_thyroid_synth", "question": "អ្នកជំងឺម្នាក់លេបថ្នាំរារាំងច្រក Na+/I- symporter នៅជញ្ជាំង Follicle cells នៃក្រពេញទីរ៉ូអ៊ីត ហើយលទ្ធផលឈាមបង្ហាញថា T3/T4 ធ្លាក់ចុះ ខណៈ TSH ឡើងខ្ពស់ខ្លាំង។ តើជំហានសំយោគណាត្រូវរាំងស្ទះមុនគេ?", "hint": "ពិនិត្យជំហានទី ១ ដល់ទី ៧ នៃ Process Figure 15.18៖ Iodide (I-) ចូលតាម Secondary active transport -> បំប្លែងជា I0 -> ភ្ជាប់ Tyrosines ក្នុង Thyroglobulin។", "options": ["Lysosomes មិនអាចបំបែក Thyroglobulin ក្នុង Endocytic vesicles បញ្ចេញ T3/T4 បាន", "កោសិកា Parafollicular C-cells មិនអាចបញ្ចេញ Calcitonin ចូល Lumen នៃ Follicle បាន", "Iodide (I-) មិនអាចចូល Follicle cell តាម Symport ដើម្បីភ្ជាប់ Tyrosine បានទេ", "Anterior pituitary មិនអាចបញ្ចេញ TRH ទៅភ្ញោចកោសិកា Follicular ផលិត Thyroglobulin"], "correct": 2, "rationale": "ការសំយោគ T3 (១០%) និង T4 (៩០%) ចាប់ផ្តើមពីជំហានទី ១៖ Iodide (I-) ពីឈាមចូល Follicle cell តាម Secondary active transport (Na+/I- symport) រួចចូល Lumen បំប្លែងជា Iodine (I0) ភ្ជាប់ Tyrosines ក្នុង Thyroglobulin។ ពេល T3/T4 ធ្លាក់ចុះ ការទប់ Negative feedback ថយចុះ ធ្វើឱ្យ TSH ឡើងខ្ពស់ខ្លាំង។"}, {"id": 9, "bloom": "Evaluating", "bloom_kh": "ការវាយតម្លៃ", "topic": "Thyroid Hormone Delayed Action, Na+-K+ Pump & Cold Exposure", "svg_id": "svg_thyroid_axis", "question": "អ្នកជំងឺ Hypothyroidism ម្នាក់ចាប់ផ្តើមលេបអរម៉ូនទីរ៉ូអ៊ីតថ្ងៃនេះ ប៉ុន្តែគ្រូពេទ្យប្រាប់ថាត្រូវចាំរហូតដល់ ១ សប្តាហ៍ទើបឃើញប្រសិទ្ធភាពអតិបរមា។ ហេតុអ្វីវាចំណាយពេលយូរ ហើយអាកាសធាតុត្រជាក់រ៉ាំរ៉ៃប៉ះពាល់ TRH យ៉ាងណា?", "hint": "T3/T4 ភ្ជាប់ Nuclear receptors (ត្រូវការពេលសំយោគប្រូតេអ៊ីនថ្មី); ភាពត្រជាក់រ៉ាំរ៉ៃបង្កើន TRH ដើម្បីបង្កើនមេតាបូលីស និងកម្តៅ។", "options": ["ព្រោះ T3/T4 ភ្ជាប់រ៉េសិបទ័រភ្នាសកោសិកា; ភាពត្រជាក់រ៉ាំរ៉ៃបន្ថយការបញ្ចេញ TRH ពី Hypothalamus", "ព្រោះ T3/T4 ប្រើ Nuclear receptors សំយោគប្រូតេអ៊ីនថ្មី; ភាពត្រជាក់រ៉ាំរ៉ៃបង្កើនការបញ្ចេញ TRH", "ព្រោះ T3/T4 បន្ថយសកម្មភាពស្នប់ Na+/K+ ដើម្បីទប់កម្តៅ; ការស្រេកឃ្លាន និងឆ្លងមេរោគបង្កើន TRH", "ព្រោះ T3/T4 បង្កើនអត្រាមេតាបូលីសត្រឹម ៥% ប៉ុណ្ណោះ; ក្រពេញទីរ៉ូអ៊ីតនឹងរីកធំពេល TSH ធ្លាក់ចុះ"], "correct": 1, "rationale": "អរម៉ូនទីរ៉ូអ៊ីតឆ្លងភ្នាសកោសិកាទៅភ្ជាប់ Nuclear receptors លើ DNA ដើម្បីសំយោគប្រូតេអ៊ីនថ្មី ដែលចំណាយពេលរហូតដល់ ១ សប្តាហ៍សម្រាប់ប្រសិទ្ធភាពអតិបរមា (បង្កើនស្នប់ Na+/K+, មេតាបូលីស ៦០–១០០% និងកម្តៅ)។ ភាពត្រជាក់រ៉ាំរ៉ៃបង្កើន TRH (ឯ Stress, Starvation, Infection បន្ថយ TRH)។"}, {"id": 10, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "Calcium Homeostasis: PTH vs Calcitonin", "svg_id": "svg_calcium", "question": "អ្នកជំងឺម្នាក់មានកម្រិត Ca2+ ក្នុងឈាមធ្លាក់ចុះទាបខ្លាំង ក្រោយការវះកាត់ច្រឡំយកក្រពេញតូចៗទាំង ៤ នៅខាងក្រោយទីរ៉ូអ៊ីតចេញ។ តើយន្តការទាំង ៣ ណារបស់ PTH ដែលត្រូវបានបាត់បង់?", "hint": "តាមដានសកម្មភាព PTH លើសរីរាង្គគោលដៅទាំង ៣៖ ឆ្អឹង (Osteoclasts), តម្រងនោម (Ca2+ vs Phosphate), និងពោះវៀនតូច (តាម Active Vitamin D)។", "options": ["បំបែកឆ្អឹងដោយ Osteoclasts, ស្រូប Ca2+/បញ្ចេញ PO4 នៅតម្រងនោម និងបង្កើត Vitamin D ជួយពោះវៀន", "ទប់ស្កាត់ Osteoclasts ដោយ Calcitonin, បញ្ចេញ Ca2+ តាមទឹកនោម និងបិទការស្រូប Ca2+ នៅពោះវៀន", "ជំរុញ Osteoblasts សាងសង់ឆ្អឹង, ស្រូប Na+ នៅតម្រងនោម និងបង្កើនការផលិត Melatonin នៅខួរក្បាល", "បំបែក Glycogen នៅថ្លើម, បញ្ចេញ K+ និង H+ តាមទឹកនោម និងបង្កើនសកម្មភាពស្នប់ Na+/K+ លើស្បែក"], "correct": 0, "rationale": "PTH (ពីក្រពេញ Parathyroid ទាំង ៤) សំខាន់ជាង Calcitonin ក្នុងការគ្រប់គ្រង Ca2+ ឈាម៖ ១) ជំរុញ Osteoclasts (និង Stem cells ក្នុងខួរឆ្អឹងក្លាយជា Osteoclasts) បំបែកឆ្អឹងបញ្ចេញ Ca2+, ២) បង្កើនការស្រូប Ca2+ និងបញ្ចេញ Phosphate នៅតម្រងនោម, និង ៣) ជំរុញ Active Vitamin D ដើម្បីបង្កើត Ca2+ transport proteins នៅពោះវៀនតូច។"}, {"id": 11, "bloom": "Applying", "bloom_kh": "ការអនុវត្ត", "topic": "Adrenal Medulla Fight-or-Flight Vascular Redistribution", "svg_id": "svg_adrenal_medulla", "question": "ពេលមនុស្សម្នាក់ជួបគ្រោះថ្នាក់ភ្លាមៗ ប្រព័ន្ធ Sympathetic ជំរុញ Adrenal medulla បញ្ចេញ Epinephrine (៨០%) និង Norepinephrine (២០%)។ តើសរសៃឈាមទៅសាច់ដុំបេះដូង-សាច់ដុំឆ្អឹង ធៀបនឹងសរីរាង្គក្នុងពោះ-ស្បែក ប្រែប្រួលយ៉ាងណា?", "hint": "ក្នុងប្រតិកម្ម «ប្រយុទ្ធ ឬ រត់គេច» រាងកាយត្រូវបង្វែរឈាមពីសរីរាង្គរំលាយអាហារ/ស្បែក ទៅឱ្យបេះដូង សួត និងសាច់ដុំឆ្អឹង។", "options": ["សរសៃឈាមទៅក្រពះ-ស្បែករីកធំ (Vasodilation) ឯសរសៃឈាមទៅបេះដូង-សាច់ដុំឆ្អឹងរួមតូច", "សរសៃឈាមគ្រប់សរីរាង្គទាំងអស់រួមតូចស្មើគ្នា ដើម្បីបន្ថយចង្វាក់បេះដូង និងសម្ពាធឈាម", "សរសៃឈាមទៅបេះដូង-សាច់ដុំឆ្អឹងរីកធំ (Vasodilation) ឯសរសៃឈាមទៅសរីរាង្គពោះ-ស្បែករួមតូច", "សរសៃឈាមគ្រប់កន្លែងរីកធំទាំងអស់ ហើយថ្លើមបញ្ឈប់ការបំបែក Glycogen ដើម្បីសន្សំជាតិស្ករ"], "correct": 2, "rationale": "Epinephrine និង Norepinephrine ពី Adrenal medulla បង្កប្រតិកម្ម Fight-or-flight៖ បង្កើនចង្វាក់បេះដូង សម្ពាធឈាម ការបំបែក Glycogen/Fatty acids, ពង្រីកសរសៃឈាម (Vasodilation) ទៅបេះដូង និងសាច់ដុំឆ្អឹង ព្រមទាំងបង្រួមសរសៃឈាម (Vasoconstriction) ទៅក្រពះ ពោះវៀន តម្រងនោម និងស្បែក ដើម្បីបង្វែរឈាមទៅសរីរាង្គសកម្ម។"}, {"id": 12, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "Adrenal Cortex: Aldosterone, Electrolytes & Alkalosis", "svg_id": "svg_adrenal_cortex", "question": "អ្នកជំងឺម្នាក់មានដុំសាច់នៅស្រទាប់ Zona glomerulosa នៃ Adrenal cortex ដែលបញ្ចេញ Aldosterone លើសលប់។ តើលទ្ធផលឈាម (Na+, K+, pH) និងសម្ពាធឈាមរបស់គាត់នឹងប្រែប្រួលយ៉ាងដូចម្តេច?", "hint": "Aldosterone ស្រូបយក Na+ (និងទឹកបើមាន ADH) តែបញ្ចេញចោល K+ និង H+ តាមទឹកនោម។ តើការបាត់បង់ H+ ធ្វើឱ្យឈាមឡើង Acidosis ឬ Alkalosis?", "options": ["Na+ ធ្លាក់ចុះ, K+ កើនឡើង, ឈាមឡើង Acidosis និងសម្ពាធឈាមធ្លាក់ចុះទាបខ្លាំង", "Na+ កើនឡើង, K+ ធ្លាក់ចុះ, ឈាមឡើង Alkalosis (បាត់ H+) និងសម្ពាធឈាមឡើងខ្ពស់", "Na+ និង K+ ធ្លាក់ចុះទាំងពីរ ឯស្ករក្នុងឈាមធ្លាក់ចុះទាបដោយសារខ្វះ Cortisol", "គ្មានការប្រែប្រួលអ៊ីយ៉ុងទេ ព្រោះ Zona glomerulosa ផលិតតែ Androgens ប៉ុណ្ណោះ"], "correct": 1, "rationale": "Zona glomerulosa ផលិត Aldosterone (Mineralocorticoid) ដែលបង្កើនការស្រូប Na+ (និងទឹកដោយជំនួយ ADH -> ឡើងបរិមាណឈាម និងសម្ពាធឈាម) ព្រមទាំងបង្កើនការបញ្ចេញចោល K+ និង H+ តាមទឹកនោម។ ការថយចុះ H+ ក្នុងឈាមធ្វើឱ្យ pH កើនឡើងខ្ពស់ជាងធម្មតា (៧.៣៧–៧.៤៥) បង្កជា Alkalosis។"}, {"id": 13, "bloom": "Evaluating", "bloom_kh": "ការវាយតម្លៃ", "topic": "Cortisol (HPA Axis), ACTH Atrophy & Anti-Inflammatory Use", "svg_id": "svg_hpa_axis", "question": "អ្នកជំងឺជំងឺហឺតម្នាក់លេបថ្នាំ Cortisone កម្រិតខ្ពស់យូរខែដើម្បីបន្ថយការរលាក។ យោងតាមយន្តការ Negative feedback នៃអ័ក្ស HPA តើនឹងមានអ្វីកើតឡើងចំពោះ CRH, ACTH និងទំហំ Adrenal cortex?", "hint": "Cortisol/Cortisone កម្រិតខ្ពស់រារាំង CRH និង ACTH; ហើយតើ Adrenal cortex នឹងទៅជាយ៉ាងណាបើគ្មាន ACTH ជំរុញ?", "options": ["CRH និង ACTH កើនឡើងខ្ពស់ខ្លាំង ធ្វើឱ្យស្រទាប់ Zona fasciculata រីកធំលើសធម្មតា", "CRH ធ្លាក់ចុះ តែ ACTH នៅខ្ពស់ដដែល ធ្វើឱ្យចំនួនកោសិកាឈាមស និងការរលាកកើនឡើង", "Cortisol រារាំង CRH/ACTH តាម Negative feedback ឱ្យ Adrenal cortex រួមតូច", "Cortisone ជំរុញសំយោគប្រូតេអ៊ីនសាច់ដុំ និងបញ្ចុះស្ករឈាមដោយមិនប៉ះ ACTH ទេ"], "correct": 2, "rationale": "Glucocorticoids (Cortisol ពី Zona fasciculata; ឱសថ Cortisone) បន្ថយការរលាក/ប្រព័ន្ធភាពស៊ាំ (បន្ថយ WBCs និង Chemical mediators) ព្រមទាំងបង្កើនការបំបែកប្រូតេអ៊ីន/ខ្លាញ់ និងឡើងជាតិស្ករឈាម។ ការមាន Cortisol/Cortisone ខ្ពស់រារាំង CRH និង ACTH តាម Negative feedback ហើយបើគ្មាន ACTH នោះ Adrenal cortex នឹងរួមតូច (Atrophy) យ៉ាងឆាប់រហ័ស។"}, {"id": 14, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "Insulin Deficiency, Ketone Bodies & Diabetic Acidosis", "svg_id": "svg_pancreas_ketones", "question": "អ្នកជំងឺទឹកនោមផ្អែមដែលខ្វះ Insulin ធ្ងន់ធ្ងរមានកម្រិត Cholesterol, Triglycerides និង Ketone bodies (Acetoacetic acid, Acetone, β-hydroxybutyric acid) ខ្ពស់ក្នុងឈាម។ តើវាបង្កគ្រោះថ្នាក់អ្វីដល់ pH ឈាម?", "hint": "Ketone bodies ផលិតដោយថ្លើមពី Fatty acids មានលក្ខណៈជាអាស៊ីត ឬបាស? ហើយតើខួរក្បាលពឹងលើ Insulin ដើម្បីស្រូប Glucose ឬទេ?", "options": ["Ketone bodies ជាបាសធ្វើឱ្យឈាមឡើង Alkalosis ឯខួរក្បាលមិនអាចស្រូបស្ករបានបើគ្មាន Insulin", "Ketone bodies ជាអាស៊ីតបន្ទាប pH ឈាមបង្ក Acidosis ឯខួរក្បាលភាគច្រើនមិនពឹងលើ Insulin ទេ", "សាច់ដុំឆ្អឹងបញ្ចេញ Glycogen ចូលឈាមផ្ទាល់ ធ្វើឱ្យថ្លើមបញ្ឈប់ការបង្កើត Ketone bodies ភ្លាម", "ការខ្វះ Insulin ជំរុញឱ្យជាលិកាខ្លាញ់ស្រូបយក Glucose លើសលប់ បង្កជាការធ្លាក់ចុះស្ករឈាម"], "correct": 1, "rationale": "ពេលខ្វះ Insulin ជាលិកាខ្លាញ់បញ្ចេញ Fatty acids ហើយថ្លើមបំប្លែងវាជា Ketone bodies ទាំង ៣ (Acetoacetic acid, Acetone, β-hydroxybutyric acid) ព្រមទាំងបញ្ចេញ Cholesterol/Triglycerides។ ដោយសារ Ketone bodies ជាអាស៊ីត វាបន្ទាប pH ឈាមបង្កជា Acidosis ក្នុង Diabetes Mellitus។ ចំណាំ៖ ប្រព័ន្ធប្រសាទភាគច្រើនមិនពឹងលើ Insulin ដើម្បីស្រូប Glucose ទេ តែត្រូវការស្ករឈាមធម្មតា។"}, {"id": 15, "bloom": "Evaluating", "bloom_kh": "ការវាយតម្លៃ", "topic": "Pancreatic Regulation: High-Protein Meal & ANS Control", "svg_id": "svg_insulin_glucagon", "question": "ក្រោយញ៉ាំអាហារសំបូរប្រូតេអ៊ីនខ្ពស់ (High-protein meal) អាស៊ីតអាមីណេជំរុញការបញ្ចេញ «ទាំង Insulin និង Glucagon» ព្រមគ្នា។ ហេតុអ្វីរាងកាយត្រូវការអរម៉ូនផ្ទុយគ្នាទាំងពីរនេះក្នុងពេលតែមួយ?", "hint": "Insulin ជួយកោសិកាចាប់យក Amino acids សំយោគប្រូតេអ៊ីន តែបើគ្មាន Glucagon ជួយថ្លើមបង្កើតស្ករទេ តើស្ករឈាមនឹងទៅជាយ៉ាងណា?", "options": ["Insulin ជំរុញកោសិកាស្រូប Amino acids ឯ Glucagon ឱ្យថ្លើមបំប្លែង Amino acids ជា Glucose", "Insulin បំបែក Glycogen នៅថ្លើម ឯ Glucagon ជំរុញកោសិកាសាច់ដុំស្តុកជាតិខ្លាញ់ និងប្រូតេអ៊ីន", "ប្រព័ន្ធ Sympathetic ជំរុញ Insulin ក្រោយញ៉ាំអាហារ ឯ Parasympathetic រារាំងការបញ្ចេញ Insulin", "អរម៉ូនក្រពះ-ពោះវៀន (Gastrin, Secretin, CCK) រារាំងការបញ្ចេញ Insulin ដើម្បីការពារស្ករឡើង"], "correct": 0, "rationale": "ក្រោយញ៉ាំអាហារប្រូតេអ៊ីនខ្ពស់ អាស៊ីតអាមីណេជំរុញទាំង Insulin និង Glucagon៖ Insulin ជំរុញជាលិកាគោលដៅចាប់យក Amino acids សម្រាប់សំយោគប្រូតេអ៊ីន រីឯ Glucagon ជំរុញថ្លើមបំប្លែង Amino acids ទៅជា Glucose ដើម្បីកុំឱ្យស្ករឈាមធ្លាក់ចុះទាបពេក។ ម្យ៉ាងទៀត Parasympathetic និង Gastrin/Secretin/CCK បង្កើន Insulin ឯ Sympathetic រារាំង Insulin។"}, {"id": 16, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "Nutrient Regulation During Prolonged Exercise (Brain Protection)", "svg_id": "svg_exercise", "question": "នៅចុងបញ្ចប់នៃការរត់ម៉ារ៉ាតុងដ៏វែង ជាតិស្ករពីថ្លើមមិនគ្រប់គ្រាន់សម្រាប់សាច់ដុំទេ។ តើប្រព័ន្ធអង់ដូគ្រីនសម្របសម្រួលប្រភពថាមពលយ៉ាងដូចម្តេច ដើម្បីការពារខួរក្បាល និងសាច់ដុំ?", "hint": "ពិចារណាតួនាទីនៃការធ្លាក់ចុះ Insulin (រក្សាស្ករឱ្យខួរក្បាល), Epinephrine/Glucagon/Cortisol/GH (បង្កើន Fatty acids) និង GH (ការពារប្រូតេអ៊ីនសាច់ដុំ)។", "options": ["Insulin ឡើងខ្ពស់ឱ្យសាច់ដុំស្រូបស្ករអស់ ហើយប្រូតេអ៊ីនសាច់ដុំត្រូវបំបែកជាថាមពល", "Insulin ធ្លាក់រក្សាស្ករឱ្យខួរក្បាល សាច់ដុំប្រើ Fat metabolism ឯ GH ការពារប្រូតេអ៊ីន", "Epinephrine និង Glucagon ធ្លាក់ចុះទាប ដើម្បីបញ្ឈប់ការបញ្ចេញ Fatty acids ពីខ្លាញ់", "ខួរក្បាលឈប់ប្រើ Glucose ទាំងស្រុង ហើយប្តូរទៅស្តុក Glycogen ជំនួសថ្លើម និងសាច់ដុំ"], "correct": 1, "rationale": "អំឡុងពេលហាត់ប្រាណយូរ៖ ការថយចុះ Insulin កាត់បន្ថយការស្រូបស្ករដោយជាលិកាភាគច្រើន ដើម្បីសន្សំស្ករសម្រាប់ខួរក្បាល (Conserving glucose for the brain)។ Epinephrine, Glucagon, Cortisol និង GH បង្កើន Fatty acids ក្នុងឈាមឱ្យសាច់ដុំប្រើ Fat metabolism ជាចម្បង ខណៈ GH បន្ថយការបំបែកប្រូតេអ៊ីនសាច់ដុំ។"}, {"id": 17, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "Pineal Gland, Light Pathway, Melatonin & Puberty", "svg_id": "svg_pineal", "question": "កុមារម្នាក់មានដុំសាច់ដែល «បំផ្លាញ» ក្រពេញ Pineal gland (កង្វះ Melatonin) ឯកុមារម្នាក់ទៀតមានដុំសាច់ដែល «បញ្ចេញ Melatonin លើសលប់»។ តើឥទ្ធិពលលើការវិវត្តផ្លូវភេទ (Puberty) នឹងខុសគ្នាដូចម្តេច?", "hint": "Melatonin រារាំង GnRH -> រារាំង LH/FSH -> រារាំងប្រព័ន្ធបន្តពូជ។ ដូច្នេះបើខ្វះ Melatonin តើពេញវ័យលឿន ឬយឺត?", "options": ["ខ្វះ Melatonin ធ្វើឱ្យពេញវ័យយឺត ឯលើស Melatonin ធ្វើឱ្យពេញវ័យមុនអាយុ (Early puberty)", "ដុំសាច់ទាំងពីរមិនប៉ះពាល់ការពេញវ័យទេ ព្រោះ Melatonin គ្រប់គ្រងតែកម្រិតជាតិស្ករឈាម", "ខ្វះ Melatonin ធ្វើឱ្យពេញវ័យលឿនមុនអាយុ ឯលើស Melatonin ធ្វើឱ្យវិវត្តភេទយឺត (Retarded)", "ពន្លឺថ្ងៃជំរុញ Sympathetic បង្កើន Melatonin ធ្វើឱ្យអរម៉ូនភេទ GnRH ធ្លាក់ចុះនៅរដូវផ្ការីក"], "correct": 2, "rationale": "Melatonin («Hormone of darkness») ផលិតកើនឡើងក្នុងភាពងងឹតតាម Sympathetic pathway ហើយរារាំង GnRH -> បន្ថយ LH/FSH និងអរម៉ូនភេទ។ ដូច្នេះ ដុំសាច់បំផ្លាញ Pineal gland (គ្មាន Melatonin រារាំង) បណ្តាលឱ្យពេញវ័យលឿន (Early sexual development) ឯដុំសាច់បញ្ចេញ Melatonin លើសធ្វើឱ្យវិវត្តភេទយឺត (Retarded development)។"}, {"id": 18, "bloom": "Applying", "bloom_kh": "ការអនុវត្ត", "topic": "Other Endocrine Organs (Thymus, Kidneys, Placenta, GI)", "svg_id": "svg_other_organs", "question": "ក្នុងការវិភាគសរីរាង្គអង់ដូគ្រីនបន្ទាប់បន្សំ៖ (១) តម្រងនោមពេលខ្វះអុកស៊ីសែន (២) សុក (Placenta) រក្សាគភ៌ដោយអរម៉ូនស្រដៀង LH និង (៣) ក្រពេញ Thymus ក្នុងទ្រូងលើ។ តើអរម៉ូនទាំង ៣ តាមលំដាប់ជាអ្វី?", "hint": "ផ្គូផ្គង៖ Renal cortex (ផលិត RBC) + Placenta (hCG ស្រដៀង LH) + Thymus (អភិវឌ្ឍប្រព័ន្ធភាពស៊ាំ)។", "options": ["(១) Aldosterone, (២) Oxytocin, និង (៣) Melatonin", "(១) Calcitonin, (២) Prolactin, និង (៣) Glucagon", "(១) Cortisol, (២) Secretin, និង (៣) Somatostatin", "(១) Erythropoietin, (២) hCG, និង (៣) Thymosin"], "correct": 3, "rationale": "តម្រងនោម (Renal cortex) បញ្ចេញ Erythropoietin ពេលខ្វះអុកស៊ីសែន ទៅភ្ញោចខួរឆ្អឹងក្រហមផលិត RBCs; សុក (Placenta) បញ្ចេញ Estrogen, Progesterone និង hCG (Human chorionic gonadotropin ដែលមានរចនាសម្ព័ន្ធនិងមុខងារស្រដៀង LH) ដើម្បីរក្សាគភ៌; និង Thymus បញ្ចេញ Thymosin អភិវឌ្ឍប្រព័ន្ធភាពស៊ាំ។"}, {"id": 19, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "Autocrine vs Paracrine vs Dual-Role Testosterone", "svg_id": "svg_auto_para", "question": "អរម៉ូន Testosterone ផលិតក្នុងពងស្វាសមានឥទ្ធិពលលើកោសិកាក្បែរខាងប្រភេទផ្សេងក្នុងការបង្កើតមេជីវិត ហើយក៏ចូលឈាមទៅពង្រីកសាច់ដុំឆ្អឹងដែរ។ ចំណែក Eicosanoids (Prostaglandins) មានអំពើលើកោសិកាប្រភេទដូចគ្នា។ តើចាត់ថ្នាក់យ៉ាងណា?", "hint": "Autocrine = កោសិកាខ្លួនឯង ឬប្រភេទដូចគ្នា; Paracrine = កោសិកាក្បែរប្រភេទខុសគ្នា; Endocrine = ចូលឈាមទៅឆ្ងាយ។", "options": ["Testosterone មាន Paracrine (មេជីវិត) និង Endocrine (សាច់ដុំ); Eicosanoids ជា Autocrine", "Testosterone ជា Autocrine តែមួយមុខ; Histamine និង Clotting factors ជាអរម៉ូន Endocrine", "Paracrine មានអំពើតែលើកោសិកាខ្លួនឯងផ្ទាល់ ឯ Autocrine ដឹកជញ្ជូនតាមឈាមពេញរាងកាយទាំងមូល", "Prostaglandins មិនអាចមានមុខងារទាំង Autocrine និង Paracrine ក្នុងពេលតែមួយបានឡើយទេ"], "correct": 0, "rationale": "Autocrine (ដូច Eicosanoids: Prostaglandins, Thromboxanes, Prostacyclins, Leukotrienes) មានអំពើលើកោសិកាខ្លួនឯង ឬប្រភេទដូចគ្នា។ Paracrine (ដូច Growth factors, Clotting factors, Histamine) មានអំពើលើកោសិកាក្បែរប្រភេទខុសគ្នា។ Testosterone មានទាំងតួនាទី Paracrine (បង្កើតមេជីវិតក្នុង Testes) និង Endocrine (តាមឈាមទៅអភិវឌ្ឍសាច់ដុំឆ្អឹង)។"}, {"id": 20, "bloom": "Evaluating", "bloom_kh": "ការវាយតម្លៃ", "topic": "Effects of Aging on the Endocrine System", "svg_id": "svg_aging_endo", "question": "ស្ត្រីវ័យចំណាស់អាយុ ៧២ ឆ្នាំម្នាក់មិនហាត់ប្រាណ មានការថយចុះម៉ាស់ឆ្អឹង-សាច់ដុំ ងាយឆ្លងមេរោគ និងប្រឈមមហារីក។ យោងតាមស្លាយ តើការប្រែប្រួលអរម៉ូន GH, PTH និង Thymosin តាមអាយុណាត្រឹមត្រូវបំផុត?", "hint": "ពិនិត្យចំណុចពិសេសក្នុងស្លាយ Aging៖ តើ PTH ថយចុះតាមអាយុទេ? តើការហាត់ប្រាណទៀងទាត់ជួយ GH យ៉ាងណា? ហើយការថយ Thymosin បង្កអ្វី?", "options": ["PTH ថយចុះខ្លាំងតាមអាយុបង្កលើស Ca2+; GH តែងថយដាច់ខាតទោះហាត់ប្រាណទៀងទាត់ក៏ដោយ", "PTH មិនថយទេតែអាចកើនបំបែកឆ្អឹង; GH ថយលើអ្នកមិនហាត់ប្រាណ; Thymosin ថយខ្សោយភាពស៊ាំ", "Thymosin កើនឡើងតាមអាយុជួយការពារមហារីក; ទីរ៉ូអ៊ីតថយចុះលើបុរសច្រើនជាងស្ត្រី", "ការគ្រប់គ្រងស្ករឈាមតែងខូចលើមនុស្សចាស់គ្រប់រូប ដោយមិនពាក់ព័ន្ធទម្ងន់ ឬពន្ធុទេ"], "correct": 1, "rationale": "នៅពេលចាស់ជរា៖ ១) GH ថយចុះ (បន្ថយម៉ាស់ឆ្អឹង/សាច់ដុំ បង្កើនខ្លាញ់) តែអាចមិនថយលើមនុស្សចាស់ហាត់ប្រាណទៀងទាត់; ២) PTH មិនថយចុះតាមអាយុទេ ផ្ទុយទៅវិញអាចកើនឡើងពេលខ្វះ Ca2+/Vitamin D បណ្តាលឱ្យបាត់បង់ម៉ាស់ឆ្អឹង; ៣) Thymosin ថយចុះធ្វើឱ្យ Lymphocytes មិនពេញវ័យ ងាយឆ្លងមេរោគ និងមហារីក; ៤) ប្រហែល ១០% នៃស្ត្រីចាស់ថយអរម៉ូនទីរ៉ូអ៊ីត (ច្រើនជាងបុរស)។"}];
+
+let activeQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let answeredCount = 0;
+let timeLeft = 60;
+let timerInterval = null;
+let hasAnswered = false;
+let userRecords = [];
+
+function fisherYatesShuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function startQuiz() {
+  clearInterval(timerInterval);
+  activeQuestions = fisherYatesShuffle(QUESTION_BANK).map(q => {
+    const indexedOpts = q.options.map((text, idx) => ({
+      text,
+      isCorrect: idx === q.correct
+    }));
+    const shuffledOpts = fisherYatesShuffle(indexedOpts);
+    return {
+      ...q,
+      shuffledOptions: shuffledOpts,
+      correctIdx: shuffledOpts.findIndex(o => o.isCorrect)
+    };
+  });
+
+  currentIndex = 0;
+  score = 0;
+  answeredCount = 0;
+  userRecords = [];
+
+  document.getElementById('quizCard').style.display = 'block';
+  document.getElementById('summaryScreen').classList.remove('show');
+  document.getElementById('timerBadge').style.display = 'inline-flex';
+  loadQuestion();
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timeLeft = 60;
+  updateTimerUI();
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimerUI();
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      if (!hasAnswered) {
+        handleAnswer(-1);
+      }
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const badge = document.getElementById('timerBadge');
+  document.getElementById('timerText').textContent = timeLeft + 's';
+  if (timeLeft <= 10) {
+    badge.classList.add('urgent');
+  } else {
+    badge.classList.remove('urgent');
+  }
+}
+
+function loadQuestion() {
+  hasAnswered = false;
+  const q = activeQuestions[currentIndex];
+  const total = activeQuestions.length;
+
+  document.getElementById('questionCounter').textContent = `សំណួរទី ${currentIndex + 1} / ${total}`;
+  document.getElementById('liveScore').textContent = `ពិន្ទុ: ${score} / ${answeredCount}`;
+  document.getElementById('liveScoreHeader').textContent = `ពិន្ទុ: ${score} / ${answeredCount}`;
+  document.getElementById('progressFill').style.width = `${(currentIndex / total) * 100}%`;
+
+  document.getElementById('bloomBadge').textContent = `[${q.bloom} / ${q.bloom_kh}]`;
+  document.getElementById('topicTag').textContent = q.topic;
+  document.getElementById('questionTitle').textContent = `${currentIndex + 1}. [${q.bloom} / ${q.bloom_kh}] ${q.question}`;
+
+  const diagEl = document.getElementById('diagramContainer');
+  if (q.svg_id && SVG_BANK[q.svg_id]) {
+    diagEl.innerHTML = SVG_BANK[q.svg_id];
+    diagEl.classList.add('visible');
+  } else {
+    diagEl.innerHTML = '';
+    diagEl.classList.remove('visible');
+  }
+
+  const hintContent = document.getElementById('hintContent');
+  hintContent.textContent = q.hint;
+  hintContent.classList.remove('show');
+  document.getElementById('hintToggleBtn').textContent = '💡 បង្ហាញតម្រុយគ្លីនិក (Show Hint)';
+
+  const fbBox = document.getElementById('feedbackBox');
+  fbBox.classList.remove('show');
+
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.disabled = true;
+  nextBtn.textContent = currentIndex === total - 1 ? 'មើលលទ្ធផលសរុប →' : 'សំណួរបន្ទាប់ →';
+
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  q.shuffledOptions.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${opt.text}</span>`;
+    btn.onclick = () => handleAnswer(idx);
+    grid.appendChild(btn);
+  });
+
+  startTimer();
+}
+
+function toggleHint() {
+  const el = document.getElementById('hintContent');
+  const btn = document.getElementById('hintToggleBtn');
+  const showing = el.classList.toggle('show');
+  btn.textContent = showing ? '🙈 លាក់តម្រុយគ្លីនិក (Hide Hint)' : '💡 បង្ហាញតម្រុយគ្លីនិក (Show Hint)';
+}
+
+function handleAnswer(selectedIdx) {
+  if (hasAnswered) return;
+  hasAnswered = true;
+  clearInterval(timerInterval);
+
+  const q = activeQuestions[currentIndex];
+  const buttons = document.querySelectorAll('.option-btn');
+  const isCorrect = selectedIdx === q.correctIdx;
+
+  answeredCount++;
+  if (isCorrect) score++;
+
+  buttons.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === q.correctIdx) btn.classList.add('correct');
+    if (idx === selectedIdx && !isCorrect) btn.classList.add('wrong');
+  });
+
+  const statusEl = document.getElementById('feedbackStatus');
+  if (selectedIdx === -1) {
+    statusEl.innerHTML = '<span style="color:var(--warn-text);">⏱️ អស់ម៉ោង (60 វិនាទី)! ចម្លើយត្រឹមត្រូវត្រូវបានបង្ហាញពណ៌បៃតង។</span>';
+  } else if (isCorrect) {
+    statusEl.innerHTML = '<span style="color:var(--success-text);">✅ ត្រឹមត្រូវ! ការវិភាគគ្លីនិក និងសរីរវិទ្យាដ៏ល្អ។</span>';
+  } else {
+    statusEl.innerHTML = '<span style="color:var(--danger-text);">❌ មិនទាន់ត្រឹមត្រូវទេ។ សូមអានការពន្យល់លម្អិតខាងក្រោម៖</span>';
+  }
+
+  document.getElementById('feedbackText').textContent = q.rationale;
+  document.getElementById('feedbackBox').classList.add('show');
+  document.getElementById('liveScore').textContent = `ពិន្ទុ: ${score} / ${answeredCount}`;
+  document.getElementById('liveScoreHeader').textContent = `ពិន្ទុ: ${score} / ${answeredCount}`;
+  document.getElementById('nextBtn').disabled = false;
+
+  userRecords.push({
+    number: currentIndex + 1,
+    bloom: q.bloom,
+    bloom_kh: q.bloom_kh,
+    topic: q.topic,
+    question: q.question,
+    chosenText: selectedIdx === -1 ? 'អស់ម៉ោង (មិនបានជ្រើសរើស)' : q.shuffledOptions[selectedIdx].text,
+    correctText: q.shuffledOptions[q.correctIdx].text,
+    isCorrect,
+    rationale: q.rationale
+  });
+}
+
+function nextQuestion() {
+  if (currentIndex < activeQuestions.length - 1) {
+    currentIndex++;
+    loadQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    showSummary();
+  }
+}
+
+function showSummary() {
+  clearInterval(timerInterval);
+  document.getElementById('quizCard').style.display = 'none';
+  document.getElementById('timerBadge').style.display = 'none';
+  document.getElementById('progressFill').style.width = '100%';
+  document.getElementById('summaryScreen').classList.add('show');
+
+  const total = activeQuestions.length;
+  const pct = Math.round((score / total) * 100);
+  document.getElementById('finalScoreBig').textContent = `${score} / ${total} (${pct}%)`;
+
+  let remark = '';
+  if (pct >= 85) remark = '🌟 ល្អប្រសើរណាស់! អ្នកមានសមត្ថភាពវិភាគ និងវាយតម្លៃកម្រិតខ្ពស់លើមេរៀន Endocrine System។';
+  else if (pct >= 65) remark = '👍 ល្អ! អ្នកជាប់កម្រិតស្តង់ដារ សូមពិនិត្យសំណួរខុសខាងក្រោមដើម្បីពង្រឹងបន្ថែម។';
+  else remark = '📚 ត្រូវពង្រឹងបន្ថែម! សូមអាន Rationale នៃសំណួរខុស រួចចុចធ្វើតេស្តម្តងទៀត។';
+  document.getElementById('finalRemark').textContent = remark;
+
+  const levels = ['Applying', 'Analyzing', 'Evaluating'];
+  const khMap = { Applying: 'ការអនុវត្ត', Analyzing: 'ការវិភាគ', Evaluating: 'ការវាយតម្លៃ' };
+  const statsEl = document.getElementById('bloomStats');
+  statsEl.innerHTML = '';
+  levels.forEach(lvl => {
+    const items = userRecords.filter(r => r.bloom === lvl);
+    const right = items.filter(r => r.isCorrect).length;
+    const tile = document.createElement('div');
+    tile.className = 'stat-tile';
+    tile.innerHTML = `<div class="label">[${lvl} / ${khMap[lvl]}]</div><div class="val">${right} / ${items.length}</div>`;
+    statsEl.appendChild(tile);
+  });
+
+  const missedCount = userRecords.filter(r => !r.isCorrect).length;
+  document.getElementById('filterMissedBtn').textContent = `តែសំណួរខុស (${missedCount})`;
+  renderReview('all');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderReview(mode) {
+  document.getElementById('filterAllBtn').classList.toggle('active', mode === 'all');
+  document.getElementById('filterMissedBtn').classList.toggle('active', mode === 'missed');
+
+  const list = document.getElementById('reviewList');
+  const filtered = mode === 'missed' ? userRecords.filter(r => !r.isCorrect) : userRecords;
+  if (filtered.length === 0) {
+    list.innerHTML = '<p style="text-align:center;color:var(--success-text);padding:16px;">🎉 គ្មានសំណួរខុសឡើយ! អ្នកឆ្លើយត្រូវទាំងអស់ 100%!</p>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(r => `
+    <div class="review-item ${r.isCorrect ? 'is-correct' : 'is-wrong'}">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span class="bloom-badge">[${r.bloom} / ${r.bloom_kh}]</span>
+        <span class="topic-tag">${r.topic}</span>
+      </div>
+      <div class="review-q">${r.number}. ${r.question}</div>
+      <div class="review-ans" style="color:${r.isCorrect ? 'var(--success-text)' : 'var(--danger-text)'};">
+        <strong>ចម្លើយរបស់អ្នក៖</strong> ${r.chosenText}
+      </div>
+      ${!r.isCorrect ? `<div class="review-ans" style="color:var(--success-text);"><strong>ចម្លើយត្រឹមត្រូវ៖</strong> ${r.correctText}</div>` : ''}
+      <div class="review-rat"><strong>🔬 Rationale:</strong> ${r.rationale}</div>
+    </div>
+  `).join('');
+}
+
+startQuiz();
+</script>
+</body>
+</html>
